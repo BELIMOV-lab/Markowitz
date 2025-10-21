@@ -1,1 +1,16 @@
+Objectives Achieved:
+Data Acquisition and Cleaning: I refreshed my skills in loading and cleaning CSV files using Python to prepare the data for analysis.
+Model Implementation: I successfully implemented the Markowitz Modern Portfolio Theory model, focusing on a portfolio constructed from the selected KASE stocks.
+Data Adaptation: The source CSV files provided daily high and low prices instead of a single closing price. To proceed, I calculated the arithmetic mean of these values for each day and used this derived price for all subsequent calculations. This allowed me to identify the most volatile stocks over the five-year period and create corresponding visualizations.
+Portfolio Simulation: After calculating the mean returns and the covariance matrix for the stocks, I generated 1,000 random portfolios, each with different weight allocations across the four assets.
+Visualization and Analysis: I plotted the results on a graph, effectively creating the "Markowitz Bullet." This visualization clearly demonstrates the model's core principle: a positive relationship between risk and return.
+Portfolio Optimization: Based on the simulation, I identified key portfolio points: the optimal portfolio (maximum Sharpe Ratio), the maximum return portfolio, and the minimum risk portfolio.
+Limitations and Areas for Improvement:
+Implementation Method: The practical implementation was heavily reliant on external research and online resources. While this is a valid learning approach, I recognize there are more efficient and sophisticated methods to execute this model, including simpler tools like Excel.
+Code Efficiency: I aim to learn how to implement this code in a more streamlined and Pythonic manner, which will require further dedicated research into financial libraries and best practices.
+Model Limitations: The model is fundamentally based on historical data, which is not a reliable indicator of future performance. Investors cannot and should not assume that past returns and volatility will persist.
+Deepening Understanding: I need to solidify my personal understanding of the model's theoretical underpinnings and mathematics. Furthermore, I plan to research more modern portfolio theories and comparative models to draw broader conclusions.
+Model Assumptions: The model treats the stocks as a group of assets whose relationship is defined solely by their historical covariance. In reality, a comprehensive investment strategy must consider other fundamental and macroeconomic factors. Correlations between assets can also break down during market stress.
+Future Work: I hope you consider this work a solid foundation for further exploration. I would be grateful for any feedback or suggestions you might have, Professor, regarding potential directions for extending this research.
+
 
