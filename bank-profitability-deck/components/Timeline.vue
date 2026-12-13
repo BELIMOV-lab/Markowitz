@@ -16,7 +16,7 @@ const xi = (i: number) => 4 + i * step
 <template>
   <svg :viewBox="`0 0 ${W} ${H}`" width="100%">
     <line x1="0" :x2="W" y1="30" y2="30" :stroke="C.rule" stroke-width="2" />
-    <rect :x="xi(1) + 60" y="27" :width="W - xi(1) - 60" height="6" :fill="C.petrol" opacity="0.3" />
+    <rect :x="xi(1) + 60" y="27" :width="W - xi(1) - 60" height="6" :fill="C.money" opacity="0.6" />
     <text :x="W" y="16" text-anchor="end" font-size="16" :fill="C.petrol">our sample, 2018-2025</text>
     <g v-for="([t, yr, lab], i) in ev" :key="i">
       <line :x1="xi(i)" :x2="xi(i)" y1="22" y2="38" :stroke="C.ink" stroke-width="2" />

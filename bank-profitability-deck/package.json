@@ -7,10 +7,9 @@
     "build": "slidev build",
     "export:pdf": "slidev export --output exports/deck.pdf --timeout 120000",
     "export:pptx": "slidev export --format pptx --output exports/deck.pptx --timeout 120000",
-    "export:notes": "slidev export-notes --output exports/speaker-notes.pdf",
     "export:png": "slidev export --format png --output exports/png --timeout 120000",
-    "export:handout": "node scripts/build-handout.mjs",
-    "export:all": "npm run export:pdf && npm run export:pptx && npm run export:png && npm run export:handout"
+    "export:all": "npm run export:pdf && npm run export:pptx && npm run export:png && npm run export:docs",
+    "export:docs": "node scripts/build-docs.mjs"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.2",

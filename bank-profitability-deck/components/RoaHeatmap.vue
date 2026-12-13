@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { C, seq, onFill } from '../utils/palette'
+import SvgBadge from './SvgBadge.vue'
 
 const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
 const rows: [string, number[]][] = [
@@ -13,20 +14,21 @@ const rows: [string, number[]][] = [
   ['Eurasian Bank', [1.1, 1.2, 0.4, 1.0, 4.4, 3.8, 3.1, 0.5]],
   ['Bereke Bank', [2.4, 3.3, 2.3, 3.5, -4.4, 1.4, 0.5, 2.3]],
 ]
-const L = 230, cw = 104, ch = 66, top = 40
-const fill = (v: number) => (v < 0 ? C.terra : seq(0.06 + 0.94 * Math.min(v, 10) / 10))
-const ink = (v: number) => (v < 0 ? C.darkInk : onFill(fill(v)))
+const L = 270, cw = 92, ch = 62, top = 36
+const fill = (v: number) => (v < 0 ? C.terra : seq(Math.min(v, 10) / 10))
+const ink = (v: number) => (v < 0 ? '#fff' : onFill(fill(v)))
 </script>
 
 <template>
   <svg :viewBox="`0 0 ${L + cw * 8} ${top + ch * 9 + 4}`" width="100%">
-    <text v-for="(y, j) in years" :key="y" :x="L + cw * j + cw / 2" y="24" text-anchor="middle" font-size="18" :fill="C.muted">{{ y }}</text>
+    <text v-for="(y, j) in years" :key="y" :x="L + cw * j + cw / 2" y="22" text-anchor="middle" font-size="18" :fill="C.muted">{{ y }}</text>
     <g v-for="([name, vals], i) in rows" :key="name">
-      <text :x="L - 16" :y="top + ch * i + ch / 2 + 7" text-anchor="end" font-size="20" :fill="C.ink">{{ name }}</text>
+      <SvgBadge :bank="name" :x="18" :y="top + ch * i + ch / 2" :r="16" />
+      <text :x="44" :y="top + ch * i + ch / 2 + 7" font-size="20" :fill="C.ink">{{ name }}</text>
       <g v-for="(v, j) in vals" :key="j">
-        <rect :x="L + cw * j + 1.5" :y="top + ch * i + 1.5" :width="cw - 3" :height="ch - 3" :fill="fill(v)" />
+        <rect :x="L + cw * j + 2" :y="top + ch * i + 2" :width="cw - 4" :height="ch - 4" rx="6" :fill="fill(v)" />
         <text :x="L + cw * j + cw / 2" :y="top + ch * i + ch / 2 + 7" text-anchor="middle" font-size="20"
-          :font-weight="v < 0 ? 600 : 400" :fill="ink(v)">{{ v < 0 ? '−' + Math.abs(v).toFixed(1) : v.toFixed(1) }}</text>
+          :font-weight="v < 0 || v >= 9 ? 700 : 400" :fill="ink(v)">{{ v < 0 ? '−' + Math.abs(v).toFixed(1) : v.toFixed(1) }}</text>
       </g>
     </g>
   </svg>

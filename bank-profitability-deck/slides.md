@@ -18,603 +18,490 @@ dark: true
 speaker: 1
 ---
 
-<div class="cap" style="margin-top:40px">Quantitative Methods in Finance, empirical project</div>
+<div class="bigdollar" style="right:-110px;top:-40px;font-size:900px;color:#85BB65;opacity:0.10">$</div>
 
-<h1 style="font-size:84px;line-height:1.05;letter-spacing:-0.025em;margin:28px 0 30px;max-width:1500px">Determinants of Bank Profitability in Kazakhstan, 2018-2025</h1>
+<div style="display:flex;align-items:center;gap:16px;margin-top:40px">
+  <Coin :size="44" variant="gold" />
+  <span class="cap">Quantitative Methods in Finance, empirical project</span>
+</div>
 
-<div style="font-size:32px;color:#C9CDCF;max-width:1300px;line-height:1.35">Capital, credit risk and size: evidence from the nine largest second-tier banks</div>
+<h1 style="font-size:88px;line-height:1.04;letter-spacing:-0.025em;margin:28px 0 30px;max-width:1450px">Determinants of Bank Profitability in Kazakhstan, 2018-2025</h1>
 
-<div style="margin-top:64px"><SpeakerNames /></div>
-<div class="cap" style="margin-top:14px">[University], [defence date]</div>
+<div style="font-size:34px;color:#C9DCCB;max-width:1300px;line-height:1.35">What makes some banks earn more than others? Capital, bad loans and size in the nine largest banks.</div>
+
+<div style="display:flex;gap:14px;margin-top:44px">
+<BankBadge bank="Halyk Bank" :size="46" /><BankBadge bank="Kaspi Bank" :size="46" /><BankBadge bank="Bank CenterCredit" :size="46" /><BankBadge bank="Otbasy Bank" :size="46" /><BankBadge bank="ForteBank" :size="46" /><BankBadge bank="Jusan Bank" :size="46" /><BankBadge bank="Eurasian Bank" :size="46" /><BankBadge bank="Bereke Bank" :size="46" /><BankBadge bank="Bank RBK" :size="46" />
+</div>
+
+<div style="display:flex;gap:56px;margin-top:44px;font-size:28px">
+<span>Aida Miramanova</span><span>Samer Belimov</span><span>Aldiyar Nurushev</span>
+</div>
 
 <div style="position:absolute;left:96px;right:96px;bottom:96px"><TitleLine /></div>
 
 <!--
-Good morning. Our project asks a simple question: what makes some Kazakh banks more profitable than others?
+Good morning. We are Aida Miramanova, Samer Belimov and Aldiyar Nurushev.
 
-We look at the nine largest second-tier banks from 2018 to 2025.
+Our project asks a simple question: why do some Kazakh banks earn much more than others?
 
-The thin line at the bottom is the average return on assets of these nine banks. It went from 2.3 percent to 3.4 percent, so the sector as a whole became more profitable.
+We study the nine largest banks from 2018 to 2025. The line at the bottom is their average return on assets: it rose from 2.3 to 3.4 percent.
 
-The real question is whether capital, bad loans and size can tell us who earns more and who earns less.
+So the sector became more profitable. We want to know whether a bank's capital, its bad loans and its size explain who earns more.
 
-Let me start with the context.
+I will start with the context.
 -->
 
 ---
 speaker: 1
 ---
 
-# Kazakh banks are highly profitable, but the profit is concentrated
+# Kazakh banks earn a lot, but two banks take most of the profit
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px;margin-top:40px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:60px;margin-top:30px">
 <div>
-  <div class="hero">70.8<span class="unit">trn KZT</span></div>
-  <div class="small muted" style="margin-top:18px">sector assets, end-2025</div>
-</div>
-<div>
-  <div class="hero">2.7<span class="unit">trn KZT</span></div>
-  <div class="small muted" style="margin-top:18px">net profit in 2025, up 6.6% y/y</div>
+  <div style="display:flex;align-items:center;gap:18px"><Coin :size="64" variant="gold" /><span class="hero">70.8</span></div>
+  <div class="small" style="margin-top:14px"><strong>trn KZT</strong> <span class="muted">of bank assets, end-2025</span></div>
 </div>
 <div>
-  <div class="hero petrol">4.1%</div>
-  <div class="small muted" style="margin-top:18px">return on average assets; NPL90+ only 3.6%</div>
+  <div style="display:flex;align-items:center;gap:18px"><Coin :size="64" variant="green" /><span class="hero">2.7</span></div>
+  <div class="small" style="margin-top:14px"><strong>trn KZT</strong> <span class="muted">net profit in 2025, up 6.6%</span></div>
+</div>
+<div>
+  <div style="display:flex;align-items:center;gap:18px"><Coin :size="64" variant="light" /><span class="hero petrol">4.1%</span></div>
+  <div class="small" style="margin-top:14px"><strong>ROA</strong> <span class="muted">profit per 100 tenge of assets; bad loans only 3.6%</span></div>
 </div>
 </div>
 
-<p style="margin-top:72px;font-size:32px;max-width:1300px">Halyk and Kaspi alone earn about <strong>57%</strong> of sector profit, so the average hides very different banks.</p>
-<p class="cap">Sources: Halyk Finance (2026); National Bank of Kazakhstan (2026).</p>
+<div style="margin-top:60px"><ProfitShare /></div>
 
-<div style="position:absolute;left:96px;right:96px;bottom:120px"><Timeline /></div>
+<div style="position:absolute;left:96px;right:96px;bottom:112px"><Timeline /></div>
+<div class="cap" style="position:absolute;left:96px;bottom:250px">Sources: Halyk Finance (2026); National Bank of Kazakhstan (2026).</div>
 
 <!--
-This is the sector today. Total assets are 70.8 trillion tenge. Net profit in 2025 was 2.7 trillion, up 6.6 percent on the year before. Return on average assets is 4.1 percent, and only 3.6 percent of loans are more than ninety days overdue.
+This is the sector today. Banks hold 70.8 trillion tenge of assets and earned 2.7 trillion of net profit in 2025, 6.6 percent more than a year before.
 
-That looks very healthy. But Halyk and Kaspi together earn about 57 percent of all profit, so the average mixes very different banks.
+ROA, return on assets, is profit per 100 tenge of assets. For the sector it is 4.1 percent, which is high, and only 3.6 percent of loans are seriously overdue.
 
-The timeline shows the rough decade behind this: devaluation, bank exits, the 2019 asset quality review, COVID and high rates.
+But look at the green bar: Halyk and Kaspi alone earn about 57 percent of all profit. So the average hides very different banks.
 
-So, what exactly do we ask?
+The timeline shows the hard decade behind this: devaluation, bank closures, a big asset quality review, COVID and high rates.
 -->
 
 ---
 speaker: 1
 ---
 
-# We test three hypotheses about what drives ROA
+# We test three simple ideas about what makes a bank profitable
 
-<p style="font-size:34px;max-width:1450px;margin-top:-8px;line-height:1.3">How do capitalisation, credit risk and size affect the ROA of Kazakh second-tier banks?</p>
+<div class="fx" style="font-size:30px;margin-top:-6px">Research question: how do <strong>capital</strong>, <strong>bad loans</strong> and <strong>size</strong> affect the ROA of Kazakh banks?</div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px;margin-top:150px">
-<div class="rule-t" style="border-top:3px solid var(--ink)">
-  <div class="hero-m">H1</div>
-  <h2 style="margin-top:30px;font-size:36px">Equity / assets <span class="petrol">raises</span> ROA</h2>
-  <div class="small muted">Safer banks borrow more cheaply.</div>
-</div>
-<div class="rule-t" style="border-top:3px solid var(--ink)">
-  <div class="hero-m">H2</div>
-  <h2 style="margin-top:30px;font-size:36px">Bad loans <span class="terra">lower</span> ROA</h2>
-  <div class="small muted">Provisions and lost interest.</div>
-</div>
-<div class="rule-t" style="border-top:3px solid var(--ink)">
-  <div class="hero-m">H3</div>
-  <h2 style="margin-top:30px;font-size:36px">Larger banks earn <span class="petrol">more</span></h2>
-  <div class="small muted">Economies of scale.</div>
-</div>
-</div>
-
-<p class="cap" style="position:absolute;left:96px;bottom:110px">Controls: real GDP growth and the NBK base rate.</p>
-
-<!--
-Our research question: how do capitalisation, credit risk and size affect the return on assets of Kazakh banks?
-
-From the literature we take three hypotheses.
-
-H1: more equity relative to assets goes with higher ROA, because a safer bank pays less for its funding.
-
-H2: more bad loans means lower ROA. The bank has to provision for them, and they stop paying interest.
-
-H3: bigger banks earn more, thanks to economies of scale.
-
-GDP growth and the base rate enter as controls. What does earlier research say?
--->
-
----
-speaker: 1
----
-
-# Credit risk looks the same everywhere; capital and size depend on the market
-
-<table class="t" style="font-size:23px;margin-top:-6px">
-<thead><tr><th style="width:12%"></th><th style="width:33%">Positive effect on profitability</th><th style="width:33%">Negative effect</th><th>Not significant</th></tr></thead>
-<tbody>
-<tr><td><strong>Capital</strong></td><td>Athanasoglou 2005, 2006; Flamini 2009; Dietrich &amp; Wanzenried 2009; <strong>Yespergenova 2023 (KZ)</strong></td><td>Saona 2011; Chronopoulos 2013; Kalogeridis 2016; Horobet 2021</td><td>Ercegovac 2020</td></tr>
-<tr><td><strong>Credit risk</strong></td><td class="muted">none</td><td class="petrol">Athanasoglou 2005, 2006; Ercegovac 2020; Horobet 2021; Ozili 2021; Xu 2019</td><td>Dietrich &amp; Wanzenried 2009; <strong>Yespergenova 2023 (KZ)</strong></td></tr>
-<tr><td><strong>Size</strong></td><td>Athanasoglou 2006; Flamini 2009; Hasanov 2018</td><td>Saona 2011; Dietrich &amp; Wanzenried 2009 (large banks)</td><td>Athanasoglou 2005; Ercegovac 2020</td></tr>
-<tr><td><strong>Macro</strong></td><td>GDP growth: Albertazzi &amp; Gambacorta 2006; Sinițîn &amp; Socol 2020. Short rates: Borio 2015</td><td>Short rates in emerging markets: Kohlscheen 2018</td><td></td></tr>
-</tbody>
-</table>
-
-<p style="margin-top:44px;font-size:28px;max-width:1500px"><strong>Our gap.</strong> The Kazakh evidence stops in 2020 and uses aggregate data or small samples. We use bank-level data for 2018-2025.</p>
-
-<!--
-This table sums up eighteen studies.
-
-Credit risk is the most consistent row: almost everybody finds a negative effect on profit.
-
-Capital and size are mixed. Capital is positive in Greece, Africa and Switzerland, but negative in the US and Southern Europe. Size helps in emerging markets and often not in mature ones.
-
-The only bank-level study of Kazakhstan, by Yespergenova and co-authors, ends in 2020. That is our gap: we use bank-level data up to 2025, after the clean-up and the digital boom.
-
-Here is our data.
--->
-
----
-speaker: 1
----
-
-# 9 banks × 8 years = 72 observations, covering 86% of the sector
-
-<div style="display:grid;grid-template-columns:640px 1fr;gap:110px;margin-top:20px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:60px;margin-top:56px">
 <div>
-<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:14px;font-size:28px">
-<span>Halyk Bank</span><span>Jusan Bank</span>
-<span>Kaspi Bank</span><span>Eurasian Bank</span>
-<span>Bank CenterCredit</span><span>Bereke Bank</span>
-<span>Otbasy Bank</span><span>Bank RBK</span>
-<span>ForteBank</span><span></span>
+  <div style="display:flex;align-items:center;gap:16px"><Coin :size="72" variant="green" /><span class="hero-m">H1</span></div>
+  <h2 style="margin-top:24px;font-size:36px">More capital, <span class="petrol">more profit</span></h2>
+  <div class="small muted">A bank with more own money looks safer, so it borrows more cheaply.</div>
 </div>
-<p class="cap" style="margin-top:28px">Jusan is Alatau City Bank since 2025; Bereke was Sberbank Kazakhstan.</p>
+<div>
+  <div style="display:flex;align-items:center;gap:16px"><Coin :size="72" variant="red" /><span class="hero-m">H2</span></div>
+  <h2 style="margin-top:24px;font-size:36px">More bad loans, <span class="terra">less profit</span></h2>
+  <div class="small muted">Bad loans stop paying interest and the bank must set money aside for them.</div>
+</div>
+<div>
+  <div style="display:flex;align-items:center;gap:16px"><Coin :size="72" variant="gold" /><span class="hero-m">H3</span></div>
+  <h2 style="margin-top:24px;font-size:36px">Bigger bank, <span class="petrol">more profit</span></h2>
+  <div class="small muted">Large banks spread fixed costs over more business: economies of scale.</div>
+</div>
+</div>
+
+<p class="cap" style="position:absolute;left:96px;bottom:108px">We also control for the economy: real GDP growth and the National Bank base rate.</p>
+
+<!--
+Our research question: how do capital, bad loans and size affect the ROA of Kazakh banks?
+
+We test three ideas from the literature.
+
+H1: more capital means more profit. A bank with more of its own money looks safer, so depositors and lenders accept a lower interest rate.
+
+H2: more bad loans means less profit. These loans stop paying interest, and the bank has to set money aside to cover the losses.
+
+H3: bigger banks earn more, because fixed costs are spread over more business.
+
+We also take into account the economy: GDP growth and the base rate.
+-->
+
+---
+speaker: 1
+---
+
+# Other countries agree that bad loans hurt; capital and size are mixed
+
+<div style="margin-top:-4px"><StudyDots /></div>
+
+<p class="cap" style="margin-top:4px">Each dot is one study, 18 studies in total. For example: Athanasoglou et al. 2005, 2006 (Greece, SE Europe); Flamini et al. 2009 (Africa); Dietrich &amp; Wanzenried 2009 (Switzerland); Horobet et al. 2021 (CEE); Yespergenova et al. 2023 (Kazakhstan).</p>
+
+<div style="display:flex;gap:28px;align-items:center;margin-top:34px">
+<Coin :size="60" variant="gold" />
+<p style="font-size:30px;margin:0;max-width:1550px"><strong>The gap we fill:</strong> studies of Kazakhstan stop in 2020 and use few banks. We use bank-level data up to 2025.</p>
+</div>
+
+<!--
+Here is what earlier research found. Each dot is one study.
+
+Look at the bad loans row: almost all red dots, so nearly everyone finds that bad loans lower profit.
+
+Capital and size are mixed. Capital helps in Greece, Africa and Switzerland, but not in the US. Size helps in emerging markets, less in rich ones.
+
+The only bank-level study of Kazakhstan, by Yespergenova and co-authors, ends in 2020. That is our gap: we use data up to 2025, after the big clean-up of bad loans and the digital boom.
+-->
+
+---
+speaker: 1
+---
+
+# Our data: 9 banks × 8 years = 72 observations, 86% of the sector
+
+<div style="display:grid;grid-template-columns:800px 1fr;gap:100px;margin-top:-4px">
+<div>
+<PanelGrid />
+<p class="cap" style="margin-top:6px">Every green square is one bank in one year. All 72 are filled: a balanced panel.</p>
 </div>
 <div>
 <ShareBar />
-<p class="small" style="margin-top:34px">Top 10 by assets in 2025, with all eight years of data. Freedom Bank is out: no data before 2021.</p>
-<p class="cap" style="margin-top:22px">Sources: Halyk Finance reviews of NBK statistics; Bureau of National Statistics; NBK.</p>
+<div style="margin-top:40px;font-size:29px;line-height:1.45">
+<p><strong>Who is in:</strong> top 10 banks by assets in 2025 with data for all 8 years. Freedom Bank is out: no data before 2021.</p>
+<p><strong>Where from:</strong> National Bank statistics, published in Halyk Finance monthly reviews; GDP from the Bureau of National Statistics.</p>
+</div>
+<p class="cap" style="margin-top:14px">Caveat: 2021-22 balances from the nearest available reviews (end-Jan 2022, end-Feb 2023); 2023 equity and NPL at end-November.</p>
 </div>
 </div>
-
-<p class="cap" style="position:absolute;left:96px;right:96px;bottom:104px">Caveat: 2021-22 balances from the nearest reviews (end-Jan 2022, end-Feb 2023); 2023 equity and NPL at end-November; restated figures use the latest value.</p>
 
 <!--
-The sample is nine banks observed for eight years, so 72 bank-years. Together they hold 60.6 of the sector's 70.8 trillion tenge, which is 86 percent.
+Our data: nine banks, each observed for eight years, from 2018 to 2025. That gives 72 observations. Together these banks hold 86 percent of all sector assets.
 
-The rule was simple: top ten by assets in 2025, with data for all eight years. Freedom Bank drops out because our sources do not cover it before 2021.
+On the left, every green square is one bank in one year. All squares are filled, so we have what is called a balanced panel.
 
-This is a balanced panel: every bank appears in every year.
+We took the top ten banks of 2025 that have data for all eight years. Freedom Bank drops out because it has no data before 2021.
 
-Keep in mind: 72 observations are not 72 independent pieces of information. A bank seen eight times looks a lot like itself. We come back to this on slide ten.
+The numbers come from the National Bank, through Halyk Finance reviews.
+
+Now Samer will explain the variables and methods.
 -->
 
 ---
 speaker: 2
 ---
 
-# Every variable is a simple ratio from public bank statistics
+# Each variable is a simple ratio that anyone can compute
 
-<table class="t" style="font-size:26px;margin-top:-10px">
-<thead><tr><th>Variable</th><th>How it is built</th><th>Role</th><th class="n">Expected sign</th></tr></thead>
+<table class="t" style="font-size:28px;margin-top:-10px">
+<thead><tr><th>Name</th><th>What it measures, in plain words</th><th>How we compute it</th><th class="n">Idea</th></tr></thead>
 <tbody>
-<tr><td><strong>ROA</strong></td><td>net profit / average total assets, %</td><td>dependent</td><td class="n"></td></tr>
-<tr><td><strong>EQTA</strong></td><td>equity / total assets × 100, year-end</td><td>H1</td><td class="n">+</td></tr>
-<tr><td><strong>NPL</strong></td><td>loans 90+ days overdue / gross loans, %</td><td>H2</td><td class="n">−</td></tr>
-<tr><td><strong>SIZE</strong></td><td>ln(total assets, bn KZT), year-end</td><td>H3</td><td class="n">+</td></tr>
-<tr><td><strong>GDP</strong></td><td>real GDP growth, %</td><td>control</td><td class="n">+</td></tr>
-<tr><td><strong>RATE</strong></td><td>NBK base rate at year-end, %</td><td>control</td><td class="n">+ or −</td></tr>
+<tr><td><strong class="petrol">ROA</strong></td><td>Profit per 100 tenge of assets <span class="muted">(what we explain)</span></td><td>net profit / average assets</td><td class="n"></td></tr>
+<tr><td><strong>EQTA</strong></td><td>How much of the bank is its own money</td><td>equity / assets × 100</td><td class="n petrol"><strong>↑ ROA</strong></td></tr>
+<tr><td><strong>NPL</strong></td><td>Share of loans overdue 90+ days</td><td>bad loans / all loans</td><td class="n terra"><strong>↓ ROA</strong></td></tr>
+<tr><td><strong>SIZE</strong></td><td>How big the bank is</td><td>ln(total assets)</td><td class="n petrol"><strong>↑ ROA</strong></td></tr>
+<tr><td><strong>GDP, RATE</strong></td><td>State of the economy, same for all banks</td><td>GDP growth; NBK base rate</td><td class="n muted">control</td></tr>
 </tbody>
 </table>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:34px">
-<div>
-<h2>Why ROA, not ROE?</h2>
-<div class="small muted">ROE = ROA × assets / equity, so ROE moves mechanically with leverage, which is our EQTA.</div>
-</div>
-<div>
-<h2>Why ln(assets)?</h2>
-<div class="small muted">Halyk is over 7× the size of RBK. In logs the coefficient reads as the effect of % growth.</div>
-</div>
-</div>
-
-<div style="margin-top:34px;font-size:30px">
+<div class="fx" style="margin-top:44px">
 
 $$
-\text{ROA}_{it}=\beta_0+\beta_1\,\text{EQTA}_{it}+\beta_2\,\text{NPL}_{it}+\beta_3\,\text{SIZE}_{it}+\beta_4\,\text{GDP}_{t}+\beta_5\,\text{RATE}_{t}+\varepsilon_{it}
+\text{ROA}=\beta_0+{\color{#1F6B3A}\beta_1}\,\text{EQTA}+{\color{#C0392B}\beta_2}\,\text{NPL}+{\color{#1F6B3A}\beta_3}\,\text{SIZE}+\beta_4\,\text{GDP}+\beta_5\,\text{RATE}+\varepsilon
 $$
 
 </div>
-<p class="cap" style="margin-top:8px">i = bank 1 to 9, t = 2018 to 2025</p>
+<dl class="ex">
+<dt class="m">What it means</dt><dd>Each β says how much ROA changes when that variable grows by one, with the others held fixed. ε is everything we do not measure.</dd>
+<dt class="w">Why logs for size</dt><dd>Halyk is 7× bigger than RBK. A log turns "how many tenge" into "how many percent bigger".</dd>
+</dl>
 
 <!--
-Every variable is a simple ratio. ROA is net profit over average assets. EQTA is equity over assets. NPL is the share of loans more than ninety days overdue. SIZE is the log of total assets.
+Each variable is a simple ratio.
 
-Why ROA and not ROE? Because ROE equals ROA times assets over equity, so it would move mechanically with EQTA, one of our regressors.
+ROA is what we explain: profit per 100 tenge of assets. EQTA shows how much of the bank is financed by its own money. NPL is the share of loans that are more than 90 days late. SIZE is the logarithm of assets. GDP and the base rate describe the economy.
 
-Why logs? Halyk is more than seven times bigger than RBK. In logs, the coefficient tells us what percentage growth in assets does.
+The equation below is our model. Each beta tells how much ROA moves when one variable grows by one unit, keeping the others fixed. The model estimates these betas for us.
 
-Below is the model we estimate. What does the data look like?
+We use a log for size because Halyk is seven times bigger than RBK, and a log compares banks in percent.
 -->
 
 ---
 speaker: 2
 ---
 
-# The sector tripled, cleaned up its loans and added capital
+# The sector tripled and cleaned up, but banks stay very different
 
-<div style="display:grid;grid-template-columns:1fr 520px;gap:70px;margin-top:10px">
+<div style="display:grid;grid-template-columns:520px 1fr;gap:70px;margin-top:-6px">
+<div><TrendSmallMultiples /></div>
 <div>
-<TrendSmallMultiples />
-<p class="cap" style="margin-top:22px">Total assets of the nine banks: 20.0 trn KZT in 2018, 60.6 trn in 2025.</p>
+<RoaHeatmap />
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;margin-top:14px;font-size:22px;line-height:1.35">
+<div><strong class="petrol">Kaspi above 6% every year</strong><br><span class="muted">payments and marketplace model</span></div>
+<div><strong>Jusan: 38%+ bad loans</strong><br><span class="muted">in 2019-20, yet ROA 2.3-2.8%</span></div>
+<div><strong class="terra">Bereke −4.4% in 2022</strong><br><span class="muted">sanctions on former parent Sberbank</span></div>
 </div>
-<div>
-<table class="t" style="font-size:23px">
-<thead><tr><th>N = 72</th><th class="n">mean</th><th class="n">sd</th><th class="n">min</th><th class="n">max</th></tr></thead>
-<tbody>
-<tr><td>ROA</td><td class="n">3.17</td><td class="n">2.35</td><td class="n">−4.40</td><td class="n">10.00</td></tr>
-<tr><td>EQTA</td><td class="n">12.54</td><td class="n">4.74</td><td class="n">6.71</td><td class="n">29.71</td></tr>
-<tr><td>NPL</td><td class="n">6.00</td><td class="n">6.70</td><td class="n">0.10</td><td class="n">44.10</td></tr>
-<tr><td>SIZE</td><td class="n">8.00</td><td class="n">0.76</td><td class="n">6.38</td><td class="n">9.92</td></tr>
-<tr><td>GDP</td><td class="n">3.77</td><td class="n">2.55</td><td class="n">−2.50</td><td class="n">6.50</td></tr>
-<tr><td>RATE</td><td class="n">12.88</td><td class="n">3.67</td><td class="n">9.00</td><td class="n">18.00</td></tr>
-</tbody>
-</table>
-<p class="cap" style="margin-top:16px">NPL max of 44.1% is Jusan Bank in 2020: legacy loans from Tsesnabank.</p>
 </div>
 </div>
 
 <!--
-Three trends here.
+On the left are the averages. Assets of our nine banks tripled, from 20 to 60.6 trillion tenge. Average ROA rose from 2.3 to 3.4 percent. Bad loans fell from about 10 percent to 4 in one year, 2021, after the asset quality review. And banks added capital.
 
-First, the nine banks tripled their assets, from 20 to 60.6 trillion tenge.
+On the right is ROA for each bank and year; darker green means more profit. Read along a row: the colour hardly changes. Read down a column: it changes a lot.
 
-Second, the highlighted line: average NPL fell from 10 percent to about 4 in a single year, 2021. That is the asset quality review and the write-offs that followed it.
-
-Third, equity ratios rose to 14.5 percent by 2025.
-
-On the right are the descriptive statistics. Notice the NPL maximum of 44.1 percent. That is Jusan Bank, which inherited bad loans from Tsesnabank.
-
-Averages hide a lot, so let's look bank by bank.
+Kaspi is above 6 percent every year. Bereke lost money in 2022 after sanctions. So each bank keeps its own level, and our model must allow for that.
 -->
 
 ---
 speaker: 2
 ---
 
-# Differences between banks are bigger than changes over time
+# Size moves most with profit, and our variables do not overlap
 
-<div style="display:grid;grid-template-columns:1080px 1fr;gap:64px;margin-top:-6px">
-<div><RoaHeatmap /></div>
-<div style="position:relative">
-  <div style="position:absolute;top:44px">
-    <h2 class="petrol" style="margin-bottom:4px">Kaspi above 6% every year</h2>
-    <div class="cap">Payments and marketplace model</div>
-  </div>
-  <div style="position:absolute;top:248px">
-    <h2 style="margin-bottom:4px">Jusan: NPL over 38% in 2019-20</h2>
-    <div class="cap">yet ROA of 2.3-2.8% in those years</div>
-  </div>
-  <div style="position:absolute;top:556px">
-    <h2 class="terra" style="margin-bottom:4px">Bereke −4.4% in 2022</h2>
-    <div class="cap">Sanctions on its former parent, Sberbank</div>
-  </div>
-</div>
-</div>
-
-<p class="cap" style="margin-top:10px">ROA, %. Banks sorted by average ROA.</p>
-
-<!--
-Each row is a bank, each column a year. Darker means more profitable.
-
-Read along a row and the colour barely changes. Read down a column and it changes a lot.
-
-Kaspi is above 6 percent in every single year, thanks to its payments model. Bereke lost 4.4 percent in 2022, after sanctions hit its former parent, Sberbank. And Jusan had over 38 percent bad loans in 2019 and 2020, yet still earned 2.3 to 2.8 percent.
-
-Each bank has its own persistent level. That is why we need fixed effects.
--->
-
----
-speaker: 2
----
-
-# Size is the only strong correlate of ROA, and the regressors barely overlap
-
-<div style="display:grid;grid-template-columns:660px 1fr;gap:130px;margin-top:-4px">
+<div style="display:grid;grid-template-columns:640px 1fr;gap:100px;margin-top:-4px">
 <div>
 <CorrMatrix />
-<p class="cap" style="margin-top:4px">Pearson r, N = 72. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01</p>
+<p class="cap" style="margin-top:4px">Correlation r: from −1 (opposite) to +1 (together). Stars: *** very reliable, * weakly reliable.</p>
 </div>
 <div>
-<h2>Variance inflation factors</h2>
-<VifBars />
-<div style="display:grid;grid-template-columns:1fr 1.25fr;gap:40px;margin-top:20px;font-size:24px">
-<div>
+<p style="font-size:28px;margin:0 0 26px"><strong>ROA and SIZE: r = 0.48***</strong>, the strongest link. Capital is weak (0.23*), bad loans almost zero (−0.11).</p>
+<div class="fx" style="padding:14px 26px">
 
-$t=r\sqrt{\dfrac{N-2}{1-r^2}}$
+$$\text{VIF}_j=\frac{1}{1-R^2_j}$$
 
-<p class="cap">correlation test, 70 df</p>
 </div>
-<div>
-
-$\text{VIF}_j=\dfrac{1}{1-R^2_j}$
-
-<p class="cap">R²<sub>j</sub> from regressing x<sub>j</sub> on the other regressors</p>
-</div>
-</div>
+<dl class="ex" style="margin-top:14px">
+<dt class="m">What it means</dt><dd>How much one variable can be guessed from the others. 1 = not at all; above 10 = a problem.</dd>
+<dt class="w">Why we use it</dt><dd>If variables copy each other, the model cannot tell their effects apart.</dd>
+<dt class="r">What it gave us</dt><dd class="r">All VIF between 1.23 and 1.68. No problem.</dd>
+</dl>
 </div>
 </div>
 
 <!--
-Correlations first. Size has the strongest link with ROA: 0.48, significant at one percent. Equity is weak at 0.23, and NPL is close to zero.
+Before the regression we look at simple correlations. r goes from minus one to plus one; plus means the two move together.
 
-Each correlation is tested with the t statistic shown on the right, with 70 degrees of freedom.
+Size has the strongest link with ROA, 0.48, and three stars mean this is very unlikely to be chance. Capital is weak, and bad loans are almost unrelated to ROA.
 
-But a correlation is not a ceteris paribus effect, so we need a regression.
-
-Before that, we check multicollinearity. A VIF tells you how many times a coefficient's variance is inflated by its overlap with the other regressors. All values are below 2, far from the usual limit of 10.
-
-Now the method.
+But correlation looks at one pair at a time. A regression looks at all variables together, so first we check that they do not copy each other. That is the VIF. All values are below 2, far from the danger level of 10. So we can trust the regression.
 -->
 
 ---
 speaker: 2
 ---
 
-# Pooled OLS fits one line for all banks, with honest standard errors
+# Regression draws the best line, and we count each bank only once
 
-<div style="display:grid;grid-template-columns:0.9fr 1fr 1.55fr;gap:56px;margin-top:10px;font-size:29px">
-<div class="rule-t" style="border-top:3px solid var(--ink)">
-<h3>1 Coefficients</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:-6px">
+<div>
+<h2 class="petrol">Step 1. Ordinary least squares (OLS)</h2>
+<div class="fx" style="padding:14px 26px">
 
-$$b=(X'X)^{-1}X'y$$
-
-<p class="cap" style="margin-top:14px">y: 72 ROA values. X: 72 × 6, a column of ones plus 5 regressors.</p>
-</div>
-<div class="rule-t" style="border-top:3px solid var(--ink)">
-<h3>2 Tests</h3>
-
-$$t=\frac{b}{SE(b)},\quad H_0:\beta=0$$
-
-<div style="margin-top:12px">
-
-$$F=\frac{R^2/k}{(1-R^2)/(N-k-1)}$$
+$$\min_{\beta}\ \sum\big(\text{ROA}_{\text{actual}}-\text{ROA}_{\text{predicted}}\big)^2$$
 
 </div>
+<dl class="ex" style="margin-top:14px">
+<dt class="m">What it means</dt><dd>Choose the β that make prediction errors as small as possible.</dd>
+<dt class="w">Why</dt><dd>It is the standard way to fit a line through data.</dd>
+</dl>
+<div style="margin-top:16px"><OlsMini /></div>
+<pre class="code-plain" v-pre style="font-size:23px;margin-top:10px"><span class="c"># the same in one line of Python</span>
+b = np.linalg.inv(X.T @ X) @ X.T @ y</pre>
 </div>
-<div class="rule-t" style="border-top:3px solid var(--petrol)">
-<h3 class="petrol">3 Clustered standard errors</h3>
-
-$$V=(X'X)^{-1}\Big[\sum_{g}X_g'e_g\,e_g'X_g\Big](X'X)^{-1}\times\frac{G}{G-1}\times\frac{N-1}{N-k}$$
-
-<p class="cap" style="margin-top:14px">p-values from t with G − 1 = 8 df (Cameron &amp; Miller, 2015)</p>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:150px;align-items:end">
-<p style="font-size:46px;font-weight:500;line-height:1.2;margin:0">One bank seen 8 times is not<br>8 independent observations.</p>
-<table class="t" style="font-size:27px">
-<thead><tr><th class="txt">p-value</th><th class="n">ordinary SE</th><th class="n">clustered by bank</th></tr></thead>
-<tbody>
-<tr><td>SIZE</td><td class="n">0.000</td><td class="n petrol"><strong>0.071</strong></td></tr>
-<tr><td>EQTA</td><td class="n">0.138</td><td class="n">0.155</td></tr>
-</tbody>
+<div>
+<h2 class="gold">Step 2. Is the effect real? p-value</h2>
+<p style="font-size:29px;margin:8px 0 18px">p = chance of getting such a β if the true effect were zero. <strong>p &lt; 0.10</strong>: we call it significant.</p>
+<h2 class="gold" style="margin-top:48px">Step 3. Clustered errors</h2>
+<p style="font-size:29px;margin:8px 0 18px">One bank seen 8 times is not 8 independent facts. Clustering by bank makes the test honest.</p>
+<table class="t" style="font-size:30px">
+<thead><tr><th>p-value of SIZE</th><th class="n">usual</th><th class="n">clustered</th></tr></thead>
+<tbody><tr><td>result</td><td class="n">0.000</td><td class="n"><strong class="petrol">0.071</strong></td></tr></tbody>
 </table>
 </div>
+</div>
 
 <!--
-Step one: the coefficients come from b equals X prime X inverse X prime y, with 72 ROA values and five regressors plus a constant.
+Now the method. Step one is ordinary least squares. It chooses the betas so that the gap between actual and predicted ROA, squared and summed, is as small as possible. In Python that is one line of matrix algebra, which we wrote ourselves.
 
-Step two: t is b over its standard error, and the F test checks the model as a whole.
+Step two: is an effect real or just noise? The p-value is the chance of seeing such a coefficient if the true effect were zero. Below 0.10, we call it significant.
 
-Step three matters most. A bank seen eight times is not eight independent observations. Clustered standard errors fix that. Think of a sandwich: the bread is X prime X inverse, the filling adds up residuals inside each bank.
-
-The cost is precision: the p-value of SIZE goes from 0.000 to 0.071.
-
-If asked, are nine clusters enough? Few clusters understate standard errors, which is why we use t with 8 degrees of freedom, a conservative choice. A wild cluster bootstrap would be the next step.
+Step three: one bank seen eight times is not eight independent facts. Clustered standard errors fix that. It is stricter: for size, p goes from 0.000 to 0.071.
 -->
 
 ---
 speaker: 2
 ---
 
-# Fixed effects give each bank its own baseline
+# Fixed effects give every bank its own starting level
 
-<div style="display:grid;grid-template-columns:960px 1fr;gap:80px;margin-top:0px">
+<div style="display:grid;grid-template-columns:900px 1fr;gap:80px;margin-top:-6px">
 <div>
 <ParallelLinesDiagram />
-<p class="cap" style="margin-top:6px">Schematic, not data.</p>
+<p class="cap" style="margin-top:4px">Illustration, not real data.</p>
 </div>
-<div style="font-size:28px">
+<div>
+<div class="fx" style="padding:14px 26px">
 
-$$\text{ROA}_{it}=\alpha_i+\beta_1\text{EQTA}_{it}+\dots+\varepsilon_{it}$$
-
-<p class="small" style="margin-top:14px">OLS plus 8 bank dummies, Bank CenterCredit as reference. Absorbs whatever a bank keeps over time: business model, owner.</p>
-
-<div style="margin-top:20px">
-
-$$F=\frac{(RSS_{pooled}-RSS_{FE})/8}{RSS_{FE}/(N-k_{FE})},\quad H_0:\text{all }\alpha_i\text{ equal}$$
+$$\text{ROA}_{it}={\color{#C99A2E}\alpha_i}+\beta_1\text{EQTA}_{it}+\dots$$
 
 </div>
-<div style="margin-top:14px">
-
-$$\text{within }R^2=1-\frac{RSS_{FE}}{\sum(\text{ROA}_{it}-\overline{\text{ROA}}_i)^2}$$
-
+<dl class="ex" style="margin-top:16px">
+<dt class="m">What it means</dt><dd>α<sub>i</sub> is bank i's own level of ROA (its business model, owner). β now shows what happens when <em>the same bank</em> changes.</dd>
+<dt class="w">Why we use it</dt><dd>Kaspi earns more every year for reasons we cannot measure. Without α<sub>i</sub> those reasons pollute the β.</dd>
+<dt class="r">What it gave us</dt><dd class="r">F-test = 16.32, p ≈ 0: the banks really differ. R² rises from 0.27 to 0.77.</dd>
+</dl>
 </div>
-</div>
-</div>
-
-<div class="cap" style="position:absolute;left:96px;right:96px;bottom:100px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px">
-<span><strong style="color:var(--ink)">Breusch-Pagan.</strong> Regress e² on X; LM = N × R², χ²(5). H<sub>0</sub>: constant variance.</span>
-<span><strong style="color:var(--ink)">Jarque-Bera.</strong> Skewness and kurtosis of residuals. H<sub>0</sub>: normal residuals.</span>
-<span><strong style="color:var(--ink)">Tools.</strong> Python with numpy and scipy, formulas by hand; Excel LINEST check.</span>
 </div>
 
 <!--
-Pooled OLS draws one line through all banks. Fixed effects give each bank its own intercept, alpha i, and keep one common slope.
+Remember the heat map: each bank keeps its own level. Fixed effects build this into the model. On the left, one line for all banks. On the right, every bank gets its own starting level, alpha i, but the slope is shared.
 
-We estimate it as OLS plus eight bank dummies, with Bank CenterCredit as the reference. This absorbs anything a bank keeps over time, like its business model or owner. The slope now means: when this bank's equity ratio rises, what happens to its own ROA.
+Now the slope answers a cleaner question: when the same bank adds capital, what happens to its own ROA?
 
-GDP and the base rate change only by year, so they are weakly identified. The F test asks whether the bank intercepts really differ, and two residual tests check variance and normality.
+Is this needed? The F-test compares the two models. F is 16.32 with a p-value close to zero, so the banks really differ, and fixed effects are the right choice. The model now explains 77 percent of ROA instead of 27.
 
-If asked, why not random effects? The F test rejects pooled OLS, and random effects need bank effects uncorrelated with the regressors. That is unlikely, since business model is tied to size and capital.
-
-Over to our third speaker.
+Now Aldiyar will present the results.
 -->
 
 ---
 speaker: 3
 ---
 
-# Size matters everywhere; capital matters within banks
+# Results: size matters in every model, capital matters within each bank
 
-<table class="t" style="font-size:27px;margin-top:-14px">
-<thead><tr><th style="width:24%">Dependent variable: ROA, %</th><th class="n">(1) Pooled OLS</th><th class="n">(2) Fixed effects</th><th class="n">(3) Pooled, no outliers</th></tr></thead>
+<table class="t" style="font-size:28px;margin-top:-10px">
+<thead><tr><th style="width:26%">Effect on ROA</th><th class="n">(1) One line for all</th><th class="n">(2) Fixed effects</th><th class="n">(3) Without 3 outliers</th></tr></thead>
 <tbody>
-<tr><td>EQTA</td><td class="n">0.087 <span class="se">(0.055)</span></td><td class="n sig">0.183*** <span class="se">(0.052)</span></td><td class="n">0.072 <span class="se">(0.049)</span></td></tr>
-<tr><td>NPL</td><td class="n">−0.013 <span class="se">(0.021)</span></td><td class="n">−0.023 <span class="se">(0.026)</span></td><td class="n">0.052 <span class="se">(0.099)</span></td></tr>
-<tr><td>SIZE</td><td class="n sig">1.521* <span class="se">(0.729)</span></td><td class="n sig">1.720* <span class="se">(0.909)</span></td><td class="n sig">1.392* <span class="se">(0.710)</span></td></tr>
-<tr><td>GDP</td><td class="n">−0.002 <span class="se">(0.059)</span></td><td class="n">−0.020 <span class="se">(0.073)</span></td><td class="n">−0.033 <span class="se">(0.037)</span></td></tr>
-<tr><td>RATE</td><td class="n">−0.064 <span class="se">(0.129)</span></td><td class="n">−0.097 <span class="se">(0.138)</span></td><td class="n">0.004 <span class="se">(0.093)</span></td></tr>
-<tr class="sep"><td>Constant</td><td class="n">−9.174* <span class="se">(4.092)</span></td><td class="n txt muted">bank-specific</td><td class="n">−8.941* <span class="se">(4.310)</span></td></tr>
-<tr><td>Bank fixed effects</td><td class="n">No</td><td class="n">Yes</td><td class="n">No</td></tr>
+<tr><td><strong>EQTA</strong> capital</td><td class="n">0.087 <span class="se">(0.055)</span></td><td class="n sig" style="background:var(--pale)">0.183*** <span class="se">(0.052)</span></td><td class="n">0.072 <span class="se">(0.049)</span></td></tr>
+<tr><td><strong>NPL</strong> bad loans</td><td class="n">−0.013 <span class="se">(0.021)</span></td><td class="n">−0.023 <span class="se">(0.026)</span></td><td class="n">0.052 <span class="se">(0.099)</span></td></tr>
+<tr><td><strong>SIZE</strong> ln(assets)</td><td class="n sig" style="background:var(--pale)">1.521* <span class="se">(0.729)</span></td><td class="n sig" style="background:var(--pale)">1.720* <span class="se">(0.909)</span></td><td class="n sig" style="background:var(--pale)">1.392* <span class="se">(0.710)</span></td></tr>
+<tr><td><strong>GDP</strong> growth</td><td class="n">−0.002 <span class="se">(0.059)</span></td><td class="n">−0.020 <span class="se">(0.073)</span></td><td class="n">−0.033 <span class="se">(0.037)</span></td></tr>
+<tr class="sep"><td><strong>RATE</strong> base rate</td><td class="n">−0.064 <span class="se">(0.129)</span></td><td class="n">−0.097 <span class="se">(0.138)</span></td><td class="n">0.004 <span class="se">(0.093)</span></td></tr>
 <tr><td>Observations</td><td class="n">72</td><td class="n">72</td><td class="n">69</td></tr>
-<tr><td>R²</td><td class="n">0.266 <span class="se">(adj. 0.210)</span></td><td class="n">0.774 <span class="se">(within 0.313)</span></td><td class="n">0.259</td></tr>
-<tr><td>F-test</td><td class="n txt">F(5, 66) = 4.78***</td><td class="n txt">bank effects F(8, 58) = 16.32***</td><td class="n"></td></tr>
+<tr><td>R², share of ROA explained</td><td class="n">0.266</td><td class="n">0.774</td><td class="n">0.259</td></tr>
 </tbody>
 </table>
 
-<p class="cap" style="margin-top:22px">Standard errors clustered by bank in brackets; p-values from t with 8 df. * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01. Column (3) drops Bereke Bank 2022 and Jusan Bank 2019 and 2020.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:30px;font-size:24px;line-height:1.35">
+<div><strong>Number</strong> <span class="muted">= effect on ROA, p.p.</span></div>
+<div><strong>(Brackets)</strong> <span class="muted">= uncertainty (standard error)</span></div>
+<div><strong class="petrol">Green, stars</strong> <span class="muted">= significant: * p&lt;0.10, *** p&lt;0.01</span></div>
+</div>
 
 <!--
-Here are all the results in one table, with clustered standard errors.
+Here are the main results. How to read the table: the number is the effect on ROA, the bracket shows how uncertain it is, and green cells with stars are significant.
 
-Column one, pooled OLS. Only SIZE is significant: 1.52, at the ten percent level. The model explains 27 percent of the variation in ROA.
+Column one draws one line for all banks: only size is significant.
 
-Column two, fixed effects. The F test for bank effects is 16.32, so pooled OLS is rejected, and R squared jumps to 0.77. Here EQTA becomes 0.183, significant at one percent, and SIZE stays positive at 1.72.
+Column two is the fixed effects model, our preferred one. Capital becomes strongly significant, 0.183 with three stars, and size stays positive.
 
-Column three drops the three most extreme observations, and almost nothing changes.
+Column three removes three extreme observations: almost nothing changes.
 
-NPL, GDP and the base rate are never significant.
-
-If asked why GDP and RATE are insignificant: they vary only across eight years, which carries very little information.
+Bad loans, GDP and the base rate are never significant. With fixed effects the model explains 77 percent of the differences in ROA.
 -->
 
 ---
 speaker: 3
 ---
 
-# What the coefficients mean in plain numbers
+# What the numbers mean in tenge
 
-<div style="display:grid;grid-template-columns:780px 1fr;gap:100px;margin-top:-4px">
+<div style="display:grid;grid-template-columns:800px 1fr;gap:90px;margin-top:-6px">
 <div>
-  <div style="margin-bottom:36px">
-    <div class="hero-m petrol">+1.05<span class="unit">p.p. ROA</span></div>
-    <div class="small" style="margin-top:10px">for a bank twice as large <span class="muted">(+0.15 p.p. per +10% assets)</span></div>
-  </div>
-  <div style="margin-bottom:36px" class="rule-t">
-    <div class="hero-m">+0.18<span class="unit">p.p. ROA</span></div>
-    <div class="small" style="margin-top:10px">per +1 p.p. of a bank's own equity ratio <span class="muted">(FE, p = 0.008)</span></div>
-  </div>
-  <div class="rule-t">
-    <div class="hero-m">+4.98<span class="unit">p.p.</span></div>
-    <div class="small" style="margin-top:10px">Kaspi's baseline over Bank CenterCredit <span class="muted">(p &lt; 0.001)</span></div>
-  </div>
+  <div style="display:flex;align-items:center;gap:20px"><Coin :size="62" variant="gold" /><span class="hero-m petrol">+1.05 p.p.</span></div>
+  <div class="small" style="margin:10px 0 6px">ROA of a bank <strong>twice as large</strong>.</div>
+  <div class="cap">Why: SIZE is a log, so 1.52 × ln 2 = 1.52 × 0.69 = 1.05. For +10% assets: +0.15 p.p.</div>
+  <div style="display:flex;align-items:center;gap:20px;margin-top:40px"><Coin :size="62" variant="green" /><span class="hero-m petrol">+0.18 p.p.</span></div>
+  <div class="small" style="margin:10px 0 6px">ROA when a bank raises its own capital ratio by 1 point.</div>
+  <div class="cap">Fixed effects model, p = 0.008.</div>
+  <div style="display:flex;align-items:center;gap:20px;margin-top:40px"><BankBadge bank="Kaspi Bank" :size="62" /><span class="hero-m petrol">+4.98 p.p.</span></div>
+  <div class="small" style="margin:10px 0 6px">Kaspi's own level above Bank CenterCredit, p &lt; 0.001.</div>
 </div>
 <div>
-  <h2 style="margin-bottom:0">Bank intercepts vs Bank CenterCredit, p.p.</h2>
-  <InterceptBars />
+<h2 style="margin-bottom:0">Each bank's own level vs Bank CenterCredit</h2>
+<InterceptBars />
 </div>
 </div>
-
-<p class="small" style="position:absolute;left:96px;right:96px;bottom:104px;max-width:1650px">Pooled, EQTA looks weak: Otbasy and Jusan hold the most capital but are not the most profitable. Within each bank, more capital goes with more ROA.</p>
 
 <!--
-So what do these numbers mean?
+What do these numbers mean in practice?
 
-SIZE is in logs. A bank with 10 percent more assets has about 0.15 percentage points higher ROA, and a bank twice as large about 1.05 points.
+Size is in logs. Multiply 1.52 by the log of two and you get 1.05: a bank twice as large earns about one more tenge of profit per 100 tenge of assets.
 
-Inside a bank, one extra point of equity ratio goes with 0.18 points of ROA.
+Capital: when a bank raises its own capital ratio by one point, its ROA rises by 0.18 points.
 
-And Kaspi's own baseline is almost 5 points above Bank CenterCredit.
-
-Why is EQTA weak in pooled OLS? The best-capitalised banks, Otbasy and Jusan, are not the most profitable, while Kaspi earns the most with an average equity ratio.
-
-If asked about reverse causality: yes, profitable banks retain earnings, which raises equity. So we speak of associations. Lags or dynamic GMM, as in Athanasoglou 2005, would be the next step.
+And on the right are the banks' own levels. Kaspi is almost five points above the base bank, and this is highly significant. The others are close to zero. Kaspi's payments business earns money that capital and size do not explain.
 -->
 
 ---
 speaker: 3
 ---
 
-# The results survive outliers and common year shocks
+# The results hold when we remove outliers and year shocks
 
-<div style="display:grid;grid-template-columns:900px 1fr;gap:90px;margin-top:-10px">
+<div style="display:grid;grid-template-columns:880px 1fr;gap:90px;margin-top:-10px">
 <div>
 <ResidualPlot />
-<p class="cap" style="margin-top:2px">Residuals against fitted values, pooled OLS.</p>
+<p class="cap" style="margin-top:2px">Residual = actual ROA minus predicted ROA, model (1).</p>
 </div>
-<div style="font-size:28px;line-height:1.35">
-  <div style="padding-bottom:18px;border-bottom:1px solid var(--rule)">
-    <strong>Breusch-Pagan p = 0.76</strong><br><span class="muted">No sign of heteroskedasticity.</span>
+<div style="font-size:29px;line-height:1.4">
+  <div style="padding-bottom:24px;border-bottom:1px solid var(--rule)">
+    <span class="tag ok">passed</span> <strong>Breusch-Pagan, p = 0.76</strong><br><span class="muted">Errors are equally spread for all banks.</span>
   </div>
-  <div style="padding:18px 0;border-bottom:1px solid var(--rule)">
-    <strong>Jarque-Bera p &lt; 0.001</strong><br><span class="muted">Non-normal residuals, driven by Kaspi and Bereke 2022: the bank effect pooled OLS ignores.</span>
+  <div style="padding:24px 0;border-bottom:1px solid var(--rule)">
+    <span class="tag weak">explained</span> <strong>Jarque-Bera, p &lt; 0.001</strong><br><span class="muted">Errors are not bell-shaped because of Kaspi and Bereke 2022, which fixed effects absorb.</span>
   </div>
-  <div style="padding:18px 0;border-bottom:1px solid var(--rule)">
-    <strong>Without 3 extreme observations</strong><br><span class="muted">Coefficients barely move; SIZE b = 1.39, p = 0.085.</span>
+  <div style="padding:24px 0;border-bottom:1px solid var(--rule)">
+    <span class="tag ok">passed</span> <strong>Without 3 extreme points</strong><br><span class="muted">SIZE stays at 1.39, p = 0.085.</span>
   </div>
-  <div v-click style="padding-top:18px">
-    <strong class="petrol">Adding year fixed effects makes both stronger</strong><br><span class="muted">SIZE 2.38 (p = 0.037), EQTA 0.25 (p = 0.001). Year effects jointly insignificant, p = 0.20.</span>
+  <div style="padding-top:24px">
+    <span class="tag ok">passed</span> <strong>Year effects added</strong><br><span class="muted">Effects get stronger: SIZE 2.38 (p = 0.037), EQTA 0.25 (p = 0.001).</span>
   </div>
 </div>
 </div>
 
 <!--
-Are the results robust?
+Can we trust the results? We ran four checks.
 
-Breusch-Pagan does not reject constant variance, p of 0.76. Jarque-Bera does reject normality, but the plot shows why: all eight Kaspi points sit above zero, and Bereke 2022 is far below. That is exactly the bank effect that pooled OLS ignores.
+The plot shows prediction errors. Breusch-Pagan checks whether errors are bigger for some banks: they are not.
 
-Dropping the three most extreme observations barely moves the coefficients.
+Jarque-Bera says the errors are not bell-shaped. The plot shows why: all eight Kaspi points are above zero, and Bereke 2022 is far below. That is exactly the bank effect that fixed effects absorb.
 
-[click] Last, we added year fixed effects to remove common shocks and sector-wide growth. Both effects get stronger: SIZE 2.38, EQTA 0.25.
+Removing the three most extreme points changes almost nothing.
 
-If asked whether SIZE is just a time trend, since assets tripled: with year effects it gets bigger, and with a linear trend it is 2.37, p 0.035. The caveat is that within a bank, SIZE and time correlate at 0.87.
+Finally, assets tripled over time, so maybe size just reflects the years. We added year effects, and both size and capital became even stronger.
 -->
 
 ---
 speaker: 3
 ---
 
-# Capital is supported within banks, size weakly, bad loans not at all
+# Verdict: capital and size help, bad loans do not explain profit
 
-<div style="margin-top:-6px;font-size:29px">
-<div style="display:grid;grid-template-columns:330px 370px 1fr;gap:40px;padding:16px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)">
-  <strong>H1 Capital (+)</strong><strong class="petrol">Supported within banks</strong><span class="muted">FE: 0.183, p = 0.008</span>
+<div style="margin-top:6px;font-size:33px">
+<div style="display:grid;grid-template-columns:100px 420px 320px 1fr;gap:30px;align-items:center;padding:32px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)">
+  <Coin :size="80" variant="green" /><strong>H1 More capital, more profit</strong><span><span class="tag ok" style="font-size:24px">Supported</span></span><span class="muted" style="font-size:28px">Within each bank: +0.18 p.p. ROA per point of capital, p = 0.008.</span>
 </div>
-<div style="display:grid;grid-template-columns:330px 370px 1fr;gap:40px;padding:16px 0;border-bottom:1px solid var(--rule)">
-  <strong>H2 NPL (−)</strong><strong class="terra">Not supported</strong><span class="muted">Never significant, sign flips without outliers. As in Yespergenova (2023): bad loans were written off around the 2019 AQR.</span>
+<div style="display:grid;grid-template-columns:100px 420px 320px 1fr;gap:30px;align-items:center;padding:32px 0;border-bottom:1px solid var(--rule)">
+  <Coin :size="80" variant="red" /><strong>H2 More bad loans, less profit</strong><span><span class="tag no" style="font-size:24px">Not supported</span></span><span class="muted" style="font-size:28px">Never significant. Old bad loans were already written off after the 2019 review.</span>
 </div>
-<div style="display:grid;grid-template-columns:330px 370px 1fr;gap:40px;padding:16px 0;border-bottom:1px solid var(--rule)">
-  <strong>H3 Size (+)</strong><strong class="petrol" style="font-weight:500">Weakly supported</strong><span class="muted">p = 0.071 to 0.095 in the main models; 0.037 with year effects</span>
+<div style="display:grid;grid-template-columns:100px 420px 320px 1fr;gap:30px;align-items:center;padding:32px 0;border-bottom:1px solid var(--rule)">
+  <Coin :size="80" variant="gold" /><strong>H3 Bigger bank, more profit</strong><span><span class="tag weak" style="font-size:24px">Weakly supported</span></span><span class="muted" style="font-size:28px">Positive in every model, p = 0.071 to 0.095; p = 0.037 with year effects.</span>
 </div>
 </div>
 
-<p style="font-size:44px;font-weight:500;line-height:1.25;margin:60px 0 0;max-width:1700px">Profitability in Kazakhstan is mostly a bank-specific story.<br>Larger and better-capitalised banks earn more.</p>
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;position:absolute;left:96px;right:96px;bottom:100px">
-<div class="cap">
-<strong style="color:var(--ink)">Limitations.</strong> 72 observations, 9 clusters. Proxy balances for 2021-23. No cost-to-income or fee income. Profit can feed equity, so these are associations.
-</div>
-<div class="cap">
-<strong style="color:var(--ink)">Implications.</strong> More capital does not mean lower returns, so stricter capital rules need not hurt. Next: cost and fee data from IFRS, more banks, quarterly data.
-</div>
-</div>
+<p style="font-size:48px;font-weight:600;line-height:1.25;margin:80px 0 0;max-width:1700px">Profit in Kazakh banking is mostly <span class="petrol">a bank-specific story</span>.<br>Bigger and better-capitalised banks earn more.</p>
 
 <!--
-Our verdict.
+So, our three hypotheses.
 
-H1 is supported within banks. H2 is not supported: NPL is small, never significant, and even flips sign once we drop outliers. That matches the earlier Kazakh study. Most bad loans were provisioned or written off around the 2019 review, so they no longer hit current profit. H3 is weakly supported: ten percent in the main models, five percent with year effects.
+H1, capital: supported. When a bank increases its capital, its ROA rises.
 
-The main message: profitability in Kazakhstan is mostly a bank-specific story.
+H2, bad loans: not supported. This surprised us, but the earlier Kazakh study found the same. Most old bad loans were provisioned or written off around the 2019 review, so they no longer hit current profit. Jusan had 38 percent bad loans and still earned money.
 
-Limits: few observations, proxy balances, no cost data, possible reverse causality. So read these as associations. And more capital does not seem to cost banks their returns.
+H3, size: weakly supported. It is positive in every model, but significant only at ten percent, and at five percent with year effects.
+
+The main message: profit is mostly a bank-specific story.
 -->
 
 ---
@@ -622,197 +509,38 @@ speaker: 3
 dark: true
 ---
 
-<div style="position:absolute;left:96px;top:300px">
-<div style="font-size:120px;font-weight:300;letter-spacing:-0.03em;line-height:1">Thank you.</div>
-<div style="font-size:56px;font-weight:300;color:var(--dark-accent);margin-top:26px">Questions?</div>
-<div style="margin-top:90px"><SpeakerNames /></div>
-</div>
+<div class="bigdollar" style="right:-60px;top:60px;font-size:760px;color:#85BB65;opacity:0.08">$</div>
 
-<!--
-Thank you for your attention. We are happy to take your questions.
+# What we learned
 
-Backup slides follow, with the code, the Excel check, the full standard error comparison, the two-way fixed effects model, bank profiles and short answers to likely questions.
--->
-
----
-backup: B1
----
-
-# The whole estimator fits on one screen of numpy
-
-<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:80px;margin-top:-6px">
-<pre class="code-plain" v-pre><span class="k">def</span> ols(y, X, groups=<span class="k">None</span>):
-    n, k = X.shape
-    XtX_inv = np.linalg.inv(X.T @ X)
-    b = XtX_inv @ X.T @ y                 <span class="c"># b = (X'X)^-1 X'y</span>
-    e = y - X @ b
-    <span class="k">if</span> groups <span class="k">is None</span>:                    <span class="c"># ordinary SE</span>
-        V = (e @ e) / (n - k) * XtX_inv
-        df_t = n - k
-    <span class="k">else</span>:                                 <span class="c"># clustered by bank</span>
-        G = len(np.unique(groups))
-        meat = np.zeros((k, k))
-        <span class="k">for</span> g <span class="k">in</span> np.unique(groups):
-            s = X[groups == g].T @ e[groups == g]
-            meat += np.outer(s, s)
-        V = G/(G-1) * (n-1)/(n-k) * XtX_inv @ meat @ XtX_inv
-        df_t = G - 1                      <span class="c"># t with 8 df</span>
-    se = np.sqrt(np.diag(V))
-    p = 2 * stats.t.sf(np.abs(b / se), df_t)
-    <span class="k">return</span> b, se, p</pre>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:6px;font-size:27px;line-height:1.4">
 <div>
-<h3>Fixed effects (LSDV)</h3>
-<pre class="code-plain" v-pre style="font-size:23px">D = pd.get_dummies(df["Bank"],
-        drop_first=<span class="k">True</span>, dtype=float)
-X_fe = np.column_stack([X_pool, D])</pre>
-<h3 style="margin-top:40px">F-test, H<sub>0</sub>: equal intercepts</h3>
-<pre class="code-plain" v-pre style="font-size:23px">q, k_fe = D.shape[1], X_fe.shape[1]
-F = ((rss_pool - rss_fe) / q) \
-    / (rss_fe / (N - k_fe))
-p = stats.f.sf(F, q, N - k_fe)</pre>
-<p class="cap" style="margin-top:40px">Full script: analysis/bank_profitability_analysis.py</p>
-</div>
-</div>
-
-<!--
-This is the core of our code. The ols function computes b from the matrix formula, then either ordinary or bank-clustered standard errors. The clustered version sums score vectors bank by bank, which is the filling of the sandwich, and applies the usual small-sample correction. Fixed effects simply add eight bank dummies with get_dummies. The F test compares the residual sums of squares of the two models.
--->
-
----
-backup: B2
----
-
-# Excel's LINEST gives the same pooled coefficients
-
-<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:90px;margin-top:-6px">
-<table class="t" style="font-size:27px">
-<thead><tr><th>Sheet Excel_OLS_check</th><th class="n">coef</th><th class="n">SE</th><th class="n">t</th><th class="n">p</th></tr></thead>
-<tbody>
-<tr><td>Intercept</td><td class="n">−9.174</td><td class="n">2.836</td><td class="n">−3.234</td><td class="n">0.002</td></tr>
-<tr><td>EQTA</td><td class="n">0.087</td><td class="n">0.058</td><td class="n">1.501</td><td class="n">0.138</td></tr>
-<tr><td>NPL</td><td class="n">−0.013</td><td class="n">0.043</td><td class="n">−0.295</td><td class="n">0.769</td></tr>
-<tr><td>SIZE</td><td class="n">1.521</td><td class="n">0.388</td><td class="n">3.915</td><td class="n">0.000</td></tr>
-<tr><td>GDP</td><td class="n">−0.002</td><td class="n">0.115</td><td class="n">−0.017</td><td class="n">0.987</td></tr>
-<tr><td>RATE</td><td class="n">−0.064</td><td class="n">0.087</td><td class="n">−0.735</td><td class="n">0.465</td></tr>
-<tr><td>R², F(5, 66)</td><td class="n">0.266</td><td class="n" colspan="2">4.78</td><td class="n">0.0009</td></tr>
-</tbody>
-</table>
-<div>
-<pre class="code-plain" v-pre style="font-size:22px;white-space:pre-wrap">=INDEX(LINEST(Data!$E$2:$E$73,
-   Data!$F$2:$J$73, TRUE, TRUE), 1, 4)</pre>
-<p class="small" style="margin-top:28px">LINEST returns coefficients in reverse column order; row 2 holds the standard errors.</p>
-<p class="cap" style="margin-top:20px">Excel gives ordinary standard errors only. Clustered SE and fixed effects need Python.</p>
-</div>
-</div>
-
-<!--
-The pooled coefficients can be checked in Excel. The sheet Excel_OLS_check uses LINEST on the data sheet and reproduces every coefficient, standard error, R squared and the F statistic. These are ordinary standard errors: Excel cannot cluster them by bank, which is why the main analysis is in Python.
--->
-
----
-backup: B3
----
-
-# Clustering costs SIZE its 1% significance
-
-<table class="t" style="font-size:28px;margin-top:-6px;max-width:1500px">
-<thead><tr><th>Pooled OLS</th><th class="n">coef</th><th class="n">ordinary SE</th><th class="n">p</th><th class="n">clustered SE</th><th class="n">p</th></tr></thead>
-<tbody>
-<tr><td>Constant</td><td class="n">−9.174</td><td class="n">2.836</td><td class="n">0.002</td><td class="n">4.092</td><td class="n">0.055</td></tr>
-<tr><td>EQTA</td><td class="n">0.087</td><td class="n">0.058</td><td class="n">0.138</td><td class="n">0.055</td><td class="n">0.155</td></tr>
-<tr><td>NPL</td><td class="n">−0.013</td><td class="n">0.043</td><td class="n">0.769</td><td class="n">0.021</td><td class="n">0.556</td></tr>
-<tr><td>SIZE</td><td class="n">1.521</td><td class="n">0.388</td><td class="n">0.000</td><td class="n">0.729</td><td class="n sig">0.071</td></tr>
-<tr><td>GDP</td><td class="n">−0.002</td><td class="n">0.115</td><td class="n">0.987</td><td class="n">0.059</td><td class="n">0.975</td></tr>
-<tr><td>RATE</td><td class="n">−0.064</td><td class="n">0.087</td><td class="n">0.465</td><td class="n">0.129</td><td class="n">0.633</td></tr>
-</tbody>
-</table>
-
-<p class="small" style="margin-top:40px;max-width:1400px">Ordinary p-values use t with 66 df; clustered p-values use t with 8 df, so even similar standard errors give larger p-values.</p>
-
-<!--
-Here are all six rows side by side. For SIZE the standard error almost doubles, from 0.388 to 0.729, and the p-value moves from 0.000 to 0.071. For EQTA, NPL and GDP the clustered standard error is actually smaller, but the p-values still rise because we use only eight degrees of freedom.
--->
-
----
-backup: B4
----
-
-# Removing common year shocks makes SIZE and EQTA stronger
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:100px;margin-top:-6px">
-<div>
-<h2>Bank and year fixed effects</h2>
-<table class="t" style="font-size:27px">
-<thead><tr><th></th><th class="n">coef (SE)</th><th class="n">p</th></tr></thead>
-<tbody>
-<tr><td>EQTA</td><td class="n sig">0.249 <span class="se">(0.049)</span></td><td class="n">0.001</td></tr>
-<tr><td>NPL</td><td class="n">−0.017 <span class="se">(0.027)</span></td><td class="n">0.551</td></tr>
-<tr><td>SIZE</td><td class="n sig">2.383 <span class="se">(0.955)</span></td><td class="n">0.037</td></tr>
-<tr><td>GDP, RATE</td><td class="n muted" colspan="2">absorbed by year dummies</td></tr>
-<tr><td>R²</td><td class="n">0.802</td><td class="n"></td></tr>
-<tr><td>Year effects</td><td class="n txt">F(7, 53) = 1.45</td><td class="n">0.20</td></tr>
-</tbody>
-</table>
+<h2 style="color:var(--money)">Takeaways</h2>
+<p>More capital does not cost banks profit, so stricter capital rules need not hurt returns.</p>
+<p>Size and the business model (Kaspi) matter more than the economy.</p>
 </div>
 <div>
-<h2>Bank fixed effects and a linear trend</h2>
-<table class="t" style="font-size:27px">
-<thead><tr><th></th><th class="n">coef</th><th class="n">p</th></tr></thead>
-<tbody>
-<tr><td>EQTA</td><td class="n sig">0.213</td><td class="n">0.003</td></tr>
-<tr><td>SIZE</td><td class="n sig">2.370</td><td class="n">0.035</td></tr>
-<tr><td>Trend</td><td class="n">−0.283</td><td class="n">0.20</td></tr>
-</tbody>
-</table>
-<p class="cap" style="margin-top:14px">NPL, GDP and RATE included, not significant.</p>
+<h2 class="gold">Limits and next steps</h2>
+<p>Only 72 observations; some 2021-23 balances are proxies; no data on costs or fees.</p>
+<p>Profit also raises capital, so we show links, not proof of cause. Next: more banks, quarterly data.</p>
 </div>
 </div>
 
-<p class="small" style="margin-top:44px;max-width:1500px">Caveat: within a bank, SIZE and the year correlate at 0.87. That widens the standard errors, yet SIZE stays significant. N = 72, SE clustered by bank.</p>
-
-<!--
-Assets tripled in nominal terms, so one could argue SIZE just picks up time. We checked two ways. With year dummies, SIZE rises to 2.38 and EQTA to 0.25, both significant, while the year effects themselves are jointly insignificant. With a linear trend instead, SIZE is 2.37. The caveat is the 0.87 within-bank correlation between SIZE and the year.
--->
-
----
-backup: B5
----
-
-# Nine banks, nine different stories
-
-<table class="t" style="font-size:26px;margin-top:-10px">
-<tbody>
-<tr><td style="width:290px"><strong class="petrol">Kaspi Bank</strong></td><td>Most profitable in every year, ROA 6.4 to 10.0%.</td></tr>
-<tr><td><strong>Halyk Bank</strong></td><td>Largest bank. ROA 3.3 to 5.1%, EQTA 11.8 to 17.4%.</td></tr>
-<tr><td><strong>Jusan Bank</strong></td><td>NPL over 38% in 2019-20 (Tsesnabank legacy); ROA 4.3-5.1% in 2023-25; EQTA 29.7% in 2025.</td></tr>
-<tr><td><strong>Bank CenterCredit</strong></td><td>ROA 0.1-1.0% until 2021, then 2.7-4.5%; NPL from over 6% to under 2%.</td></tr>
-<tr><td><strong class="terra">Bereke Bank</strong></td><td>The only loss in the sample: −4.4% in 2022, after sanctions on Sberbank.</td></tr>
-<tr><td><strong>Eurasian Bank</strong></td><td>ROA fell from 3.1% in 2024 to 0.5% in 2025.</td></tr>
-<tr><td><strong>ForteBank</strong></td><td>Steady improvement, ROA 1.5 to 3.9%.</td></tr>
-<tr><td><strong>Bank RBK</strong></td><td>Steady improvement, ROA 2.0 to 2.5%.</td></tr>
-<tr><td><strong>Otbasy Bank</strong></td><td>State housing savings bank, NPL near zero, ROA 2-4%.</td></tr>
-</tbody>
-</table>
-
-<!--
-A one-line profile of each bank, useful if the committee asks about a specific name. Kaspi tops every year. Halyk improves steadily. Jusan recovers from its Tsesnabank legacy and becomes the most capitalised bank. Bank CenterCredit turns around after 2021. Bereke has the only loss, in 2022. Eurasian drops sharply in 2025.
--->
-
----
-backup: B6
----
-
-# Short answers to the questions we expect
-
-<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:90px;row-gap:40px;font-size:27px;line-height:1.4;margin-top:4px">
-<div><strong>Are 9 clusters enough?</strong><br><span class="muted">Few clusters understate SE, so we use t with 8 df, which is conservative. A wild cluster bootstrap is the textbook next step.</span></div>
-<div><strong>Why fixed, not random effects?</strong><br><span class="muted">F(8, 58) = 16.32 rejects pooled OLS. RE needs bank effects uncorrelated with the regressors; business model is tied to size and capital.</span></div>
-<div><strong>Is SIZE just a time trend?</strong><br><span class="muted">With year effects SIZE is 2.38 (p = 0.037); with a linear trend 2.37 (p = 0.035). Caveat: within-bank correlation with time is 0.87.</span></div>
-<div><strong>Reverse causality, EQTA and ROA?</strong><br><span class="muted">Possible: profitable banks retain earnings. So we speak of associations; lags or dynamic GMM (Athanasoglou et al., 2005) come next.</span></div>
-<div><strong>Why is NPL insignificant?</strong><br><span class="muted">Legacy bad loans were written off around the 2019 AQR.(Jusan: NPL over 38%, ROA 2.3-2.8%). Same as Yespergenova et al. (2023).</span></div>
-<div><strong>Why are GDP and RATE insignificant?</strong><br><span class="muted">They change only across 8 years, which carries very little information.</span></div>
+<div style="position:absolute;left:96px;right:96px;bottom:120px;display:flex;justify-content:space-between;align-items:flex-end">
+<div style="font-size:84px;font-weight:300;letter-spacing:-0.02em;line-height:1">Thank you. <span style="color:var(--money)">Questions?</span></div>
+<div style="text-align:right;font-size:24px;line-height:1.6;color:#C9DCCB">Aida Miramanova<br>Samer Belimov<br>Aldiyar Nurushev</div>
 </div>
 
 <!--
-Six short answers for the questions we expect most often. Each speaker should know all six, not only those for their own part.
+To conclude.
+
+First, more capital does not cost banks profit. For the regulator this means stricter capital rules need not hurt returns.
+
+Second, size and a bank's own business model, like Kaspi's, matter more than the general economy.
+
+Our limits: only 72 observations, some balance figures are approximations, and we had no data on costs or fees. Also, profit itself raises capital, so we show links, not proof of cause.
+
+Next steps would be more banks and quarterly data.
+
+Thank you for your attention. We are happy to answer your questions.
 -->

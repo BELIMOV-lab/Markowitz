@@ -16,7 +16,7 @@ const d = line<number>().x((_, i) => x(i)).y(y)(v)!
     <circle :cx="x(7)" :cy="y(v[7])" r="5" :fill="C.darkAccent" />
     <text :x="x(0) - 16" :y="y(v[0]) + 7" text-anchor="end" font-size="20" :fill="C.darkInk">2.3%</text>
     <text :x="x(7) + 16" :y="y(v[7]) + 7" font-size="20" :fill="C.darkInk">3.4%</text>
-    <text :x="x(0)" :y="H - 4" font-size="17" fill="#9DA2A6">2018</text>
-    <text :x="x(7)" :y="H - 4" text-anchor="end" font-size="17" fill="#9DA2A6">2025, mean ROA of the nine banks</text>
+    <text :x="x(0)" :y="H - 4" font-size="17" fill="#A9BFAE">2018</text>
+    <text :x="x(7)" :y="H - 4" text-anchor="end" font-size="17" fill="#A9BFAE">2025, average ROA of the nine banks</text>
   </svg>
 </template>

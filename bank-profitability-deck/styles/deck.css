@@ -1,14 +1,19 @@
 :root {
-  --bg: #F7F6F2;
-  --ink: #14171A;
-  --muted: #6B7075;
-  --rule: #E3E1DB;
-  --petrol: #0F5B78;
-  --terra: #C8553D;
-  --card: #ECEAE3;
-  --dark-bg: #14171A;
-  --dark-ink: #F7F6F2;
-  --dark-accent: #7FB7C9;
+  --bg: #F5F3EA;
+  --ink: #10261A;
+  --muted: #5E6B60;
+  --rule: #DCD8C8;
+  --petrol: #1F6B3A;
+  --green: #3E8E50;
+  --money: #85BB65;
+  --pale: #DDEBCF;
+  --gold: #C99A2E;
+  --gold-pale: #F1E3BC;
+  --terra: #C0392B;
+  --card: #EAE6D6;
+  --dark-bg: #0F2A1C;
+  --dark-ink: #F5F3EA;
+  --dark-accent: #85BB65;
   --m: 96px;
 }
 
@@ -63,9 +68,9 @@
 /* ------------------------------------------------ dark page */
 .page.dark { background: var(--dark-bg); color: var(--dark-ink); }
 .page.dark h1 { color: var(--dark-ink); }
-.page.dark .muted, .page.dark .cap, .page.dark .foot { color: #9DA2A6; }
+.page.dark .muted, .page.dark .cap, .page.dark .foot { color: #A9BFAE; }
 .page.dark .foot b { color: var(--dark-ink); }
-.page.dark .progress { background: #2A2E32; }
+.page.dark .progress { background: #1E3D2B; }
 .page.dark .progress > i { background: var(--dark-accent); }
 
 /* ------------------------------------------------ tables */
@@ -96,3 +101,22 @@ table.t td .se { color: var(--muted); font-weight: 400; }
 .slidev-vclick-hidden { opacity: 0 !important; pointer-events: none; }
 
 svg text { font-family: 'Inter', sans-serif; }
+
+.gold { color: var(--gold); }
+.money { color: var(--money); }
+
+/* formula explained: a banknote-green band + three plain-language lines */
+.fx { background: var(--pale); border-left: 6px solid var(--petrol); padding: 20px 28px; font-size: 34px; }
+.fx .katex-display { margin: 0; }
+.ex { display: grid; grid-template-columns: 230px 1fr; column-gap: 22px; row-gap: 14px; margin-top: 20px; font-size: 28px; line-height: 1.35; }
+.ex dt { font-size: 19px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; padding-top: 5px; }
+.ex dt.m { color: var(--petrol); } .ex dt.w { color: var(--gold); } .ex dt.r { color: var(--ink); }
+.ex dd { margin: 0; }
+.ex dd.r { font-weight: 600; }
+
+.tag { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 20px; font-weight: 600; }
+.tag.ok { background: var(--petrol); color: #fff; }
+.tag.weak { background: var(--gold-pale); color: #6E4F0C; }
+.tag.no { background: var(--terra); color: #fff; }
+
+.bigdollar { position: absolute; font-weight: 700; line-height: 1; user-select: none; pointer-events: none; }

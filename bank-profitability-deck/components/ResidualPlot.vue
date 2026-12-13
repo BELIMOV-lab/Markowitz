@@ -3,7 +3,7 @@ import { scaleLinear } from 'd3-scale'
 import { C } from '../utils/palette'
 import data from '../data/residuals.json'
 
-const W = 900, H = 640, m = { t: 20, r: 24, b: 60, l: 64 }
+const W = 900, H = 760, m = { t: 20, r: 24, b: 60, l: 64 }
 const x = scaleLinear().domain([0.5, 6.5]).range([m.l, W - m.r])
 const y = scaleLinear().domain([-7, 7]).range([H - m.b, m.t])
 type P = { bank: string; year: number; fitted: number; resid: number }
