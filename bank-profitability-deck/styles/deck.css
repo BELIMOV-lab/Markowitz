@@ -1,0 +1,98 @@
+:root {
+  --bg: #F7F6F2;
+  --ink: #14171A;
+  --muted: #6B7075;
+  --rule: #E3E1DB;
+  --petrol: #0F5B78;
+  --terra: #C8553D;
+  --card: #ECEAE3;
+  --dark-bg: #14171A;
+  --dark-ink: #F7F6F2;
+  --dark-accent: #7FB7C9;
+  --m: 96px;
+}
+
+.slidev-layout, .slidev-page, #slide-content {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+}
+.slidev-page { background: var(--bg); }
+
+/* ------------------------------------------------ base page */
+.page {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 72px var(--m) 110px;
+  font-size: 28px; line-height: 1.4;
+}
+.page h1 {
+  font-size: 52px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.12;
+  margin: 0 0 44px; max-width: 1700px; color: var(--ink);
+}
+.page h2 { font-size: 30px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.005em; }
+.page h3 { font-size: 22px; font-weight: 600; margin: 0 0 6px; color: var(--muted); letter-spacing: 0; }
+.page p { margin: 0 0 16px; }
+.page strong { font-weight: 600; }
+.page a { color: inherit; text-decoration: none; }
+.page ul { margin: 0; padding-left: 1.05em; }
+.page li { margin: 0 0 10px; }
+.page li::marker { color: var(--muted); }
+
+.muted { color: var(--muted); }
+.petrol { color: var(--petrol); }
+.terra { color: var(--terra); }
+.cap { font-size: 22px; line-height: 1.4; color: var(--muted); }
+.small { font-size: 27px; line-height: 1.4; }
+.hero { font-size: 132px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.hero-m { font-size: 96px; font-weight: 300; letter-spacing: -0.025em; line-height: 1; }
+.unit { font-size: 0.36em; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+.rule-t { border-top: 1px solid var(--rule); padding-top: 18px; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* bottom furniture */
+.foot {
+  position: absolute; left: var(--m); right: var(--m); bottom: 40px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 18px; color: var(--muted);
+}
+.foot b { font-weight: 500; color: var(--ink); margin-left: 10px; }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--rule); }
+.progress > i { display: block; height: 100%; background: var(--petrol); }
+
+/* ------------------------------------------------ dark page */
+.page.dark { background: var(--dark-bg); color: var(--dark-ink); }
+.page.dark h1 { color: var(--dark-ink); }
+.page.dark .muted, .page.dark .cap, .page.dark .foot { color: #9DA2A6; }
+.page.dark .foot b { color: var(--dark-ink); }
+.page.dark .progress { background: #2A2E32; }
+.page.dark .progress > i { background: var(--dark-accent); }
+
+/* ------------------------------------------------ tables */
+table.t td.n, .hero, .hero-m { font-variant-numeric: tabular-nums; }
+table.t td.txt { font-variant-numeric: normal; }
+table.t { border-collapse: collapse; width: 100%; font-size: 24px; }
+table.t th { font-weight: 500; color: var(--muted); font-size: 19px; text-align: left; padding: 0 14px 12px; border-bottom: 1px solid var(--ink); }
+table.t td { padding: 11px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.t th:first-child, table.t td:first-child { padding-left: 0; }
+table.t th:last-child, table.t td:last-child { padding-right: 0; }
+table.t .n { text-align: right; white-space: nowrap; }
+table.t .sig { color: var(--petrol); font-weight: 600; }
+table.t tr.sep td { border-bottom: 1px solid var(--ink); }
+table.t td .se { color: var(--muted); font-weight: 400; }
+
+/* ------------------------------------------------ KaTeX */
+.katex { font-size: 1.02em; }
+.page .katex-display { margin: 0; text-align: left; }
+.page .katex-display > .katex { text-align: left; }
+
+/* ------------------------------------------------ code */
+.code-plain { font-variant-ligatures: none; font-family: 'JetBrains Mono', monospace; font-size: 24px; line-height: 1.55; white-space: pre; color: var(--ink); margin: 0; }
+.code-plain .c { color: var(--muted); }
+.code-plain .k { color: var(--petrol); font-weight: 500; }
+
+/* ------------------------------------------------ motion: fades only */
+.slidev-vclick-target { transition: opacity 250ms ease-out !important; }
+.slidev-vclick-hidden { opacity: 0 !important; pointer-events: none; }
+
+svg text { font-family: 'Inter', sans-serif; }

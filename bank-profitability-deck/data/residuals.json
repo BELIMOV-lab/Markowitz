@@ -1,0 +1,434 @@
+[
+{
+"bank": "Halyk Bank",
+"year": 2018,
+"fitted": 4.925,
+"resid": -1.625
+},
+{
+"bank": "Halyk Bank",
+"year": 2019,
+"fitted": 5.178,
+"resid": -1.578
+},
+{
+"bank": "Halyk Bank",
+"year": 2020,
+"fitted": 5.428,
+"resid": -2.028
+},
+{
+"bank": "Halyk Bank",
+"year": 2021,
+"fitted": 5.556,
+"resid": -1.156
+},
+{
+"bank": "Halyk Bank",
+"year": 2022,
+"fitted": 5.478,
+"resid": -1.278
+},
+{
+"bank": "Halyk Bank",
+"year": 2023,
+"fitted": 5.731,
+"resid": -1.031
+},
+{
+"bank": "Halyk Bank",
+"year": 2024,
+"fitted": 6.192,
+"resid": -1.092
+},
+{
+"bank": "Halyk Bank",
+"year": 2025,
+"fitted": 6.205,
+"resid": -1.105
+},
+{
+"bank": "Kaspi Bank",
+"year": 2018,
+"fitted": 2.446,
+"resid": 3.954
+},
+{
+"bank": "Kaspi Bank",
+"year": 2019,
+"fitted": 2.835,
+"resid": 6.165
+},
+{
+"bank": "Kaspi Bank",
+"year": 2020,
+"fitted": 3.029,
+"resid": 6.271
+},
+{
+"bank": "Kaspi Bank",
+"year": 2021,
+"fitted": 3.593,
+"resid": 6.407
+},
+{
+"bank": "Kaspi Bank",
+"year": 2022,
+"fitted": 3.741,
+"resid": 4.559
+},
+{
+"bank": "Kaspi Bank",
+"year": 2023,
+"fitted": 4.109,
+"resid": 3.991
+},
+{
+"bank": "Kaspi Bank",
+"year": 2024,
+"fitted": 4.571,
+"resid": 2.529
+},
+{
+"bank": "Kaspi Bank",
+"year": 2025,
+"fitted": 4.702,
+"resid": 1.798
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2018,
+"fitted": 1.9,
+"resid": -1.2
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2019,
+"fitted": 1.962,
+"resid": -1.862
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2020,
+"fitted": 2.219,
+"resid": -1.719
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2021,
+"fitted": 2.359,
+"resid": -1.359
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2022,
+"fitted": 3.052,
+"resid": 1.448
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2023,
+"fitted": 3.479,
+"resid": -0.779
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2024,
+"fitted": 4.062,
+"resid": -0.862
+},
+{
+"bank": "Bank CenterCredit",
+"year": 2025,
+"fitted": 4.232,
+"resid": -1.132
+},
+{
+"bank": "Otbasy Bank",
+"year": 2018,
+"fitted": 2.467,
+"resid": 0.533
+},
+{
+"bank": "Otbasy Bank",
+"year": 2019,
+"fitted": 2.762,
+"resid": -0.362
+},
+{
+"bank": "Otbasy Bank",
+"year": 2020,
+"fitted": 3.011,
+"resid": -0.911
+},
+{
+"bank": "Otbasy Bank",
+"year": 2021,
+"fitted": 3.464,
+"resid": -0.564
+},
+{
+"bank": "Otbasy Bank",
+"year": 2022,
+"fitted": 3.359,
+"resid": -0.259
+},
+{
+"bank": "Otbasy Bank",
+"year": 2023,
+"fitted": 3.686,
+"resid": 0.314
+},
+{
+"bank": "Otbasy Bank",
+"year": 2024,
+"fitted": 3.995,
+"resid": -1.095
+},
+{
+"bank": "Otbasy Bank",
+"year": 2025,
+"fitted": 3.952,
+"resid": -1.252
+},
+{
+"bank": "ForteBank",
+"year": 2018,
+"fitted": 2.474,
+"resid": -0.974
+},
+{
+"bank": "ForteBank",
+"year": 2019,
+"fitted": 2.727,
+"resid": -0.827
+},
+{
+"bank": "ForteBank",
+"year": 2020,
+"fitted": 2.872,
+"resid": -0.472
+},
+{
+"bank": "ForteBank",
+"year": 2021,
+"fitted": 2.929,
+"resid": -0.329
+},
+{
+"bank": "ForteBank",
+"year": 2022,
+"fitted": 2.84,
+"resid": 0.56
+},
+{
+"bank": "ForteBank",
+"year": 2023,
+"fitted": 3.169,
+"resid": 0.831
+},
+{
+"bank": "ForteBank",
+"year": 2024,
+"fitted": 3.641,
+"resid": 0.559
+},
+{
+"bank": "ForteBank",
+"year": 2025,
+"fitted": 3.941,
+"resid": -0.041
+},
+{
+"bank": "Jusan Bank",
+"year": 2018,
+"fitted": 2.527,
+"resid": -2.227
+},
+{
+"bank": "Jusan Bank",
+"year": 2019,
+"fitted": 2.92,
+"resid": -0.62
+},
+{
+"bank": "Jusan Bank",
+"year": 2020,
+"fitted": 2.61,
+"resid": 0.19
+},
+{
+"bank": "Jusan Bank",
+"year": 2021,
+"fitted": 3.499,
+"resid": -2.299
+},
+{
+"bank": "Jusan Bank",
+"year": 2022,
+"fitted": 3.375,
+"resid": -0.375
+},
+{
+"bank": "Jusan Bank",
+"year": 2023,
+"fitted": 3.74,
+"resid": 1.16
+},
+{
+"bank": "Jusan Bank",
+"year": 2024,
+"fitted": 4.313,
+"resid": 0.787
+},
+{
+"bank": "Jusan Bank",
+"year": 2025,
+"fitted": 4.49,
+"resid": -0.19
+},
+{
+"bank": "Eurasian Bank",
+"year": 2018,
+"fitted": 1.523,
+"resid": -0.423
+},
+{
+"bank": "Eurasian Bank",
+"year": 2019,
+"fitted": 1.539,
+"resid": -0.339
+},
+{
+"bank": "Eurasian Bank",
+"year": 2020,
+"fitted": 1.706,
+"resid": -1.306
+},
+{
+"bank": "Eurasian Bank",
+"year": 2021,
+"fitted": 1.911,
+"resid": -0.911
+},
+{
+"bank": "Eurasian Bank",
+"year": 2022,
+"fitted": 2.37,
+"resid": 2.03
+},
+{
+"bank": "Eurasian Bank",
+"year": 2023,
+"fitted": 2.77,
+"resid": 1.03
+},
+{
+"bank": "Eurasian Bank",
+"year": 2024,
+"fitted": 3.141,
+"resid": -0.041
+},
+{
+"bank": "Eurasian Bank",
+"year": 2025,
+"fitted": 2.928,
+"resid": -2.428
+},
+{
+"bank": "Bereke Bank",
+"year": 2018,
+"fitted": 2.427,
+"resid": -0.027
+},
+{
+"bank": "Bereke Bank",
+"year": 2019,
+"fitted": 2.801,
+"resid": 0.499
+},
+{
+"bank": "Bereke Bank",
+"year": 2020,
+"fitted": 3.266,
+"resid": -0.966
+},
+{
+"bank": "Bereke Bank",
+"year": 2021,
+"fitted": 3.637,
+"resid": -0.137
+},
+{
+"bank": "Bereke Bank",
+"year": 2022,
+"fitted": 1.581,
+"resid": -5.981
+},
+{
+"bank": "Bereke Bank",
+"year": 2023,
+"fitted": 2.017,
+"resid": -0.617
+},
+{
+"bank": "Bereke Bank",
+"year": 2024,
+"fitted": 2.259,
+"resid": -1.759
+},
+{
+"bank": "Bereke Bank",
+"year": 2025,
+"fitted": 2.369,
+"resid": -0.069
+},
+{
+"bank": "Bank RBK",
+"year": 2018,
+"fitted": 0.921,
+"resid": 1.079
+},
+{
+"bank": "Bank RBK",
+"year": 2019,
+"fitted": 1.118,
+"resid": 0.382
+},
+{
+"bank": "Bank RBK",
+"year": 2020,
+"fitted": 1.564,
+"resid": -0.064
+},
+{
+"bank": "Bank RBK",
+"year": 2021,
+"fitted": 1.771,
+"resid": -0.471
+},
+{
+"bank": "Bank RBK",
+"year": 2022,
+"fitted": 1.777,
+"resid": 0.523
+},
+{
+"bank": "Bank RBK",
+"year": 2023,
+"fitted": 2.018,
+"resid": 0.382
+},
+{
+"bank": "Bank RBK",
+"year": 2024,
+"fitted": 2.402,
+"resid": 0.098
+},
+{
+"bank": "Bank RBK",
+"year": 2025,
+"fitted": 2.434,
+"resid": 0.066
+}
+]
