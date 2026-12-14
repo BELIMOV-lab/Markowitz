@@ -6,6 +6,7 @@ import MarkdownIt from 'markdown-it'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright-chromium'
+import katex from 'katex'
 
 const root = resolve(import.meta.dirname, '..')
 const data = await load(root, resolve(root, 'slides.md'))
@@ -81,5 +82,16 @@ async function pdf(body, out) {
 }
 await pdf(html, 'exports/speaker-script.pdf')
 await pdf(mdit.render(readFileSync(resolve(root, 'docs/summary_ru.md'), 'utf8')), 'exports/summary_ru.pdf')
-await pdf(mdit.render(readFileSync(resolve(root, 'docs/guide_part2_samer_ru.md'), 'utf8')), 'exports/guide_part2_samer_ru.pdf')
+// guide with KaTeX math: $$...$$ (display) and $...$ (inline)
+const kdir = resolve(root, 'node_modules/katex/dist')
+const kcss = readFileSync(resolve(kdir, 'katex.min.css'), 'utf8').replace(/url\(fonts\/([^)]+?\.woff2)\)/g, (_, f) =>
+  `url(data:font/woff2;base64,${readFileSync(resolve(kdir, 'fonts', f)).toString('base64')})`)
+function withMath(src) {
+  const store = []
+  const put = (tex, display) => { store.push(katex.renderToString(tex.trim(), { displayMode: display, throwOnError: true, strict: false })); return `KXMATH${store.length - 1}KX` }
+  src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => '\n\n' + put(t, true) + '\n\n')
+  src = src.replace(/\$([^\$\n]+?)\$/g, (_, t) => put(t, false))
+  return mdit.render(src).replace(/<p>KXMATH(\d+)KX<\/p>/g, (_, i) => `<div class="eq">${store[i]}</div>`).replace(/KXMATH(\d+)KX/g, (_, i) => store[i])
+}
+await pdf(`<style>${kcss} .eq{margin:3mm 0;overflow-x:auto} .katex{font-size:1.08em} .katex-display{margin:0}</style>` + withMath(readFileSync(resolve(root, 'docs/guide_part2_samer_ru.md'), 'utf8')), 'exports/guide_part2_samer_ru.pdf')
 await browser.close()
