@@ -93,5 +93,7 @@ function withMath(src) {
   src = src.replace(/\$([^\$\n]+?)\$/g, (_, t) => put(t, false))
   return mdit.render(src).replace(/<p>KXMATH(\d+)KX<\/p>/g, (_, i) => `<div class="eq">${store[i]}</div>`).replace(/KXMATH(\d+)KX/g, (_, i) => store[i])
 }
-await pdf(`<style>${kcss} .eq{margin:3mm 0;overflow-x:auto} .katex{font-size:1.08em} .katex-display{margin:0}</style>` + withMath(readFileSync(resolve(root, 'docs/guide_part2_samer_ru.md'), 'utf8')), 'exports/guide_part2_samer_ru.pdf')
+const mathCss = `<style>${kcss} .eq{margin:3mm 0;overflow-x:auto} .katex{font-size:1.08em} .katex-display{margin:0}</style>`
+for (const name of ['guide_part2_samer_ru', 'simple_math_7-10_ru'])
+  await pdf(mathCss + withMath(readFileSync(resolve(root, `docs/${name}.md`), 'utf8')), `exports/${name}.pdf`)
 await browser.close()
