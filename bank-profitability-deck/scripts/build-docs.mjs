@@ -87,13 +87,18 @@ const kdir = resolve(root, 'node_modules/katex/dist')
 const kcss = readFileSync(resolve(kdir, 'katex.min.css'), 'utf8').replace(/url\(fonts\/([^)]+?\.woff2)\)/g, (_, f) =>
   `url(data:font/woff2;base64,${readFileSync(resolve(kdir, 'fonts', f)).toString('base64')})`)
 function withMath(src) {
+  // inline local images (paths relative to docs/) as data URIs
+  src = src.replace(/!\[([^\]]*)\]\(([^)]+\.png)\)/g, (m, alt, path) => {
+    const f = resolve(root, 'docs', path)
+    return existsSync(f) ? `![${alt}](data:image/png;base64,${readFileSync(f).toString('base64')})` : ''
+  })
   const store = []
   const put = (tex, display) => { store.push(katex.renderToString(tex.trim(), { displayMode: display, throwOnError: true, strict: false })); return `KXMATH${store.length - 1}KX` }
   src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => '\n\n' + put(t, true) + '\n\n')
   src = src.replace(/\$([^\$\n]+?)\$/g, (_, t) => put(t, false))
   return mdit.render(src).replace(/<p>KXMATH(\d+)KX<\/p>/g, (_, i) => `<div class="eq">${store[i]}</div>`).replace(/KXMATH(\d+)KX/g, (_, i) => store[i])
 }
-const mathCss = `<style>${kcss} .eq{margin:3mm 0;overflow-x:auto} .katex{font-size:1.08em} .katex-display{margin:0}</style>`
-for (const name of ['guide_part2_samer_ru', 'simple_math_7-10_ru'])
+const mathCss = `<style>${kcss} .eq{margin:3mm 0;overflow-x:auto} .katex{font-size:1.08em} .katex-display{margin:0} img{max-width:100%;display:block;margin:2mm auto 4mm} p:has(> img[alt^="Слайд"]) img{border:0.5pt solid #DCD8C8}</style>`
+for (const name of ['guide_part2_samer_ru', 'slides_7-10_ru'])
   await pdf(mathCss + withMath(readFileSync(resolve(root, `docs/${name}.md`), 'utf8')), `exports/${name}.pdf`)
 await browser.close()
