@@ -81,4 +81,5 @@ async function pdf(body, out) {
 }
 await pdf(html, 'exports/speaker-script.pdf')
 await pdf(mdit.render(readFileSync(resolve(root, 'docs/summary_ru.md'), 'utf8')), 'exports/summary_ru.pdf')
+await pdf(mdit.render(readFileSync(resolve(root, 'docs/guide_part2_samer_ru.md'), 'utf8')), 'exports/guide_part2_samer_ru.pdf')
 await browser.close()
