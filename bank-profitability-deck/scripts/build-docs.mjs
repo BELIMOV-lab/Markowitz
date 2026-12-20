@@ -101,6 +101,11 @@ function withMath(src) {
 const mathCss = `<style>${kcss} .eq{margin:3mm 0;overflow-x:auto} .katex{font-size:1.08em} .katex-display{margin:0} img{max-width:100%;display:block;margin:2mm auto 4mm} p:has(> img[alt^="Слайд"]) img{border:0.5pt solid #DCD8C8}</style>`
 for (const name of ['guide_part2_samer_ru', 'slides_7-10_ru', 'econ_7-10_ru'])
   await pdf(mathCss + withMath(readFileSync(resolve(root, `docs/${name}.md`), 'utf8')), `exports/${name}.pdf`)
+// exam prep: answer key starts on a new page
+{
+  const name = 'exam_prep_ru'
+  await pdf(mathCss + `<style>h2:nth-of-type(2),h2:nth-of-type(3){page-break-before:always}</style>` + withMath(readFileSync(resolve(root, `docs/${name}.md`), 'utf8')), `exports/${name}.pdf`)
+}
 // one-page cheat sheet, compact layout
 await pdf(mathCss + `<style>@page{margin:10mm 11mm} body{font-size:8.6pt;line-height:1.32} h1{font-size:14pt;margin:0 0 2mm} h2{font-size:10.5pt;margin:3.2mm 0 1mm;padding-bottom:.6mm} p{margin:0 0 1.6mm} table{font-size:8pt;margin:.8mm 0 1.6mm} th,td{padding:.9mm 1.4mm} th:nth-child(1){width:40%} th:nth-child(2){width:24%} .katex{font-size:1em}</style>` + withMath(readFileSync(resolve(root, 'docs/cheatsheet_7-10_ru.md'), 'utf8')), 'exports/cheatsheet_7-10_ru.pdf')
 await browser.close()
