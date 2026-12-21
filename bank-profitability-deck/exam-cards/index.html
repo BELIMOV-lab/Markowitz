@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMF exam cards</title>
+<meta name="claude:search" content="Flashcard quiz for a Quantitative Methods in Finance course with two modes: a trainer that explains every answer right away, and a timed 30-question mock exam scored at the end. Covers probability, descriptive statistics, time value of money, distributions, sampling, OLS regression and its assumptions, logit and probit, and factor models. Looks like a deck of white question cards on a deep blue band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#ffffff,#0f1d42);--ink:light-dark(#0b1f4b,#e9edf8);--mute:light-dark(#56638a,#a3aecb);--line:light-dark(#d6dcec,#29396a);--soft:light-dark(#eef1f9,#16264f);--band:#0b1f4b;--acc:#e0115f;--ok:light-dark(#08794a,#41d39d);--okbg:light-dark(#e3f6ec,#0e3a2c);--badbg:light-dark(#fde7ef,#46122a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{background:var(--band);color:#fff;padding:clamp(20px,3.5vw,44px) max(5vw,16px) clamp(28px,4vw,56px)}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,48px)}
+.sub{color:#c9d3ee;margin:8px 0 0;max-width:60ch}
+.tabs{display:flex;background:#16306e;border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:#dfe6fb;padding:10px 20px;border-radius:999px;min-height:44px;font-weight:700}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--band)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips button{border:1px solid #3c5596;background:none;color:#dfe6fb;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:clamp(20px,3.5vw,40px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.meta b{color:var(--acc);font-weight:700}
+.q{font-family:"Red Hat Display",sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,26px);line-height:1.3;margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:13px 16px;min-height:52px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:14px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.sel .k{background:var(--ink);color:var(--panel)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--acc);background:var(--badbg)}
+.opt.wrong .k{background:var(--acc);color:#fff}
+.opt:disabled{cursor:default}
+.ex{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--soft)}
+.ex h3{font-size:18px;margin-bottom:6px}
+.ex.ok h3{color:var(--ok)}.ex.no h3{color:var(--acc)}
+.ex p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{border:0;border-radius:10px;padding:12px 20px;min-height:44px;font-weight:700;background:var(--ink);color:var(--panel)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.sp{flex:1}
+.hint{color:var(--mute);font-size:14px}
+.main{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-bottom:28px}
+.stat .n{font-family:"Red Hat Display",sans-serif;font-weight:700;font-size:40px;line-height:1}
+.stat .n.acc{color:var(--acc)}
+.stat .l{color:var(--mute);font-size:14px;margin-top:6px}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 16px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--ink);border-radius:7px}
+.fill.lo{background:var(--acc)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.grid button{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);font-size:14px;font-weight:700}
+.grid button.done{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.grid button.flag{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.timer{font-family:"Red Hat Display",sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.low{color:var(--acc)}
+.confirm{margin-top:18px;padding:16px 18px;border-radius:12px;border:1.5px solid var(--acc)}
+.confirm p{margin:0 0 10px}
+.score{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end}
+.big{font-family:"Red Hat Display",sans-serif;font-weight:700;font-size:clamp(56px,10vw,96px);line-height:.9}
+.big small{font-size:.4em;color:var(--mute)}
+.rev{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.rev li{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.rev li.no{border-color:var(--acc)}
+.rev .rq{font-weight:700;margin:4px 0 8px}
+.rev .ra{font-size:15px;margin:2px 0}
+.rev .ra b.ok{color:var(--ok)}.rev .ra b.no{color:var(--acc)}
+.rev .re{font-size:15px;color:var(--mute);margin-top:8px}
+.tag{font-size:13px;color:var(--mute)}
+.empty{text-align:center;padding:20px 0}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 56px}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.fill{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>QMF exam cards</h1>
+        <p class="sub" id="sub">Quantitative Methods in Finance: questions from the course decks.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Mode">
+        <button id="m-train" aria-pressed="true">Trainer</button>
+        <button id="m-exam" aria-pressed="false">Mock exam</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="card" id="card"></div>
+  </div>
+</header>
+<main class="main">
+  <div class="wrap" id="below"></div>
+</main>
+<script>
+{
+const T={prob:'Probability',desc:'Descriptive statistics',tvm:'Time value of money',dist:'Distributions',samp:'Sampling & estimation',reg:'Regression & OLS',clrm:'OLS assumptions',ldv:'Logit, probit, Tobit',fac:'Factor models'};
+const R=[
+['prob','P(A) = 0.4, P(B) = 0.5 and P(A and B) = 0.1. What is P(A or B)?',['0.90','0.80','0.20','0.70'],1,'Addition rule: P(A or B) = P(A) + P(B) − P(AB) = 0.4 + 0.5 − 0.1 = 0.8. The overlap is subtracted so it is not counted twice.'],
+['prob','EPS forecasts are 2.00, 2.20, 2.45 and 2.60 with probabilities 0.16, 0.24, 0.45 and 0.15. Expected EPS is closest to:',['2.31','2.40','2.34','2.30'],2,'E(X) = ΣP·X = 0.32 + 0.528 + 1.1025 + 0.39 = 2.34.'],
+['prob','60% of firms have good management. Good firms beat forecasts with probability 0.8, bad firms with 0.3. A firm has just beaten its forecast. P(good management) is:',['0.80','0.60','0.48','0.69'],0,'Bayes: 0.6·0.8 / (0.6·0.8 + 0.4·0.3) = 0.48 / 0.60 = 0.8. Trap: 0.48 is the joint probability, not the conditional one.'],
+['prob','How many distinct covariance terms are needed for the variance of a 10-asset portfolio?',['10','90','100','45'],3,'n(n − 1)/2 = 10·9/2 = 45. Cov(i, j) = Cov(j, i), so the 90 off-diagonal cells count only once.'],
+['prob','An event has probability 0.20. The odds for the event are:',['1 to 4','1 to 5','4 to 1','1 to 3'],0,'Odds = P/(1 − P) = 0.2/0.8 = 1/4, i.e. 1 to 4. Going back: odds a to b give P = a/(a + b).'],
+['prob','A and B are independent, P(A) = 0.3 and P(B) = 0.5. P(A and B) is:',['0.80','0.65','0.15','0.20'],2,'Independence: P(AB) = P(A)·P(B) = 0.15. Then P(A|B) = P(A): B tells nothing about A.'],
+['prob','The Dutch Book theorem says that inconsistent probabilities:',['are allowed if they sum to 1','create a riskless profit opportunity for others','raise expected value','are needed for Bayes rule'],1,'If someone’s probabilities contradict each other, bets can be built against them that win in every state: an arbitrage.'],
+['prob','Cov(A, B) = 0.006, σA = 0.10, σB = 0.20. The correlation is:',['0.30','0.03','0.60','0.12'],0,'ρ = Cov/(σA·σB) = 0.006 / 0.02 = 0.30. Correlation is covariance scaled to the range −1 to +1.'],
+['desc','Mean = 52, median = 48, mode = 44. The distribution is:',['symmetric','negatively skewed','uniform','positively skewed'],3,'Mean > median > mode: the long tail is on the right, so the skew is positive (like incomes).'],
+['desc','Student A: mean 60, SD 11. Student B: mean 70, SD 10. Which is right?',['A is more consistent, CV 18.3%','B is more consistent, CV 14.3%','Both are equally consistent','A is more consistent because its SD is larger'],1,'CV = SD/mean: A 11/60 = 18.3%, B 10/70 = 14.3%. The lower CV means less relative dispersion.'],
+['desc','Credit ratings (AAA, AA, A, BBB) are ordinal. The best measure of association is:',['Pearson correlation','Covariance','Spearman rank correlation','Coefficient of variation'],2,'Spearman works on ranks, so it suits ordinal data. Pearson needs interval data and a linear relation.'],
+['desc','The sample variance divides by n − 1 instead of n in order to:',['make it an unbiased estimator of σ²','make it smaller','remove outliers','make it equal to the SD'],0,'One degree of freedom is used up by estimating the mean. Dividing by n would understate σ² on average.'],
+['desc','Which measure of central tendency is most affected by extreme outliers?',['Median','Mode','Mean','All equally'],2,'The mean uses every value, so one extreme value pulls it. The median only cares about the middle position.'],
+['desc','Advertising and sales have a correlation of 0.9. This shows:',['advertising causes sales','sales cause advertising','a strong linear association, not necessarily causation','that the regression slope is 0.9'],2,'Correlation is symmetric, has no units and says nothing about causation. The slope depends on units and is a different number.'],
+['tvm','The future value of 100 invested for 5 years at 10% compounded annually is:',['150.00','161.05','155.13','164.87'],1,'FV = 100·1.1⁵ = 161.05. 150 is simple interest; 164.87 is continuous compounding.'],
+['tvm','A stated rate of 8% is compounded semiannually. The effective annual rate is:',['8.00%','8.24%','8.30%','8.16%'],3,'EAR = (1 + 0.08/2)² − 1 = 1.0816 − 1 = 8.16%.'],
+['tvm','A perpetuity pays 100 a year, first payment at t = 5. At r = 10% its value today is closest to:',['683','1,000','621','751'],0,'A/r = 1,000 is the value one period before the first payment, at t = 4. Discount 4 years: 1,000/1.1⁴ = 683. Trap: discounting 5 years gives 621.'],
+['tvm','Bonds A and B have the same maturity and liquidity. A yields 10%, B yields 12%. The 2% gap is the:',['inflation premium','maturity premium','default risk premium','real risk-free rate'],2,'With maturity and liquidity equal, only credit risk is left. Rate = real rf + inflation + default + liquidity + maturity premiums.'],
+['tvm','The present value of 600,000 received in 8 years at 5% is closest to:',['406,104','571,429','360,000','421,300'],0,'PV = 600,000 / 1.05⁸ = 406,104.'],
+['tvm','50,000 is invested for 3 years at 3.6% with continuous compounding. The FV is closest to:',['55,400','55,702','55,596','54,000'],1,'FV = PV·e^(rN) = 50,000·e^0.108 = 55,702. Continuous compounding gives the highest FV for a given stated rate.'],
+['tvm','The PV of an annuity due compared with an otherwise identical ordinary annuity is:',['lower by a factor (1 + r)','the same','higher by a factor (1 + r)','higher by r'],2,'Payments come one period earlier, so each is discounted one period less: PV(due) = PV(ordinary)·(1 + r). Example: 100 for 4 periods at 12% gives 303.73 vs 340.'],
+['tvm','How many years does money take to triple at 6% a year?',['18.85','16.67','20.00','11.90'],0,'N = ln 3 / ln 1.06 = 1.0986 / 0.0583 = 18.85.'],
+['tvm','You are indifferent between 9,500 today and 10,000 in one year. The implied interest rate is:',['5.00%','4.75%','5.26%','5.50%'],2,'r = 10,000/9,500 − 1 = 5.26%. It can be read as a required return, a discount rate or an opportunity cost.'],
+['tvm','Which of the following is the nominal risk-free rate?',['Real risk-free rate + inflation premium','Real rate + default premium','T-bill rate − inflation','Real rate + maturity premium'],0,'Nominal risk-free = real risk-free + expected inflation. Default, liquidity and maturity premiums come on top for risky bonds.'],
+['dist','25 independent bonds each default with probability 0.107. The variance of the number of defaults is:',['2.675','2.388','0.096','1.545'],1,'Binomial variance = np(1 − p) = 25·0.107·0.893 = 2.388. The expected number of defaults is np = 2.675.'],
+['dist','Returns are normal with mean 8% and SD 4%. The z-score of a 14% return is:',['1.50','3.50','0.67','6.00'],0,'z = (X − μ)/σ = (14 − 8)/4 = 1.5. Standardizing removes units, giving N(0, 1).'],
+['dist','About what share of a normal distribution lies within μ ± 2σ?',['68%','90%','95%','99.7%'],2,'Roughly 68% within ±1σ, 95% within ±2σ (exactly ±1.96σ), 99.7% within ±3σ.'],
+['dist','Asset prices are usually modelled as lognormal because the lognormal is:',['symmetric','bounded at zero and right-skewed','thinner-tailed than the normal','always has kurtosis 3'],1,'A price cannot go below zero but can rise without limit. If ln-returns are normal, the price S = S₀·e^r is lognormal.'],
+['dist','The F-distribution is:',['symmetric, used to test a single mean','defined by one df, used to test one variance','the ratio of two independent chi-square variables, used to test equality of two variances','the sum of squared standard normals'],2,'F has two df (numerator, denominator), is never negative and right-skewed. In regression it tests joint significance.'],
+['dist','Compared with the standard normal, Student’s t has:',['thinner tails','fatter tails, approaching the normal as df rises','two parameters','a mean of 1'],1,'Lower peak and fatter tails, so more extreme outcomes. One parameter (df). As df grows, t converges to N(0, 1).'],
+['dist','For a continuous random variable X, P(X = 2.5) equals:',['the height of the PDF at 2.5','0','1/n','cannot be known'],1,'For continuous variables probability is an area under the PDF. A single point has zero width, so zero probability.'],
+['dist','A normal distribution has:',['skewness 0 and kurtosis 3','skewness 0 and kurtosis 0','skewness 1 and kurtosis 3','mean greater than median'],0,'Perfectly symmetric (skewness 0), kurtosis 3 (excess kurtosis 0), mean = median = mode.'],
+['dist','To describe a multivariate normal distribution of 5 asset returns you need how many correlations?',['5','25','10','20'],2,'n means, n variances and n(n − 1)/2 = 10 pairwise correlations.'],
+['dist','The chi-square distribution is used to test:',['a single population variance','the equality of two means','a single mean with known variance','the significance of a slope'],0,'χ² is the sum of squared independent standard normals, non-negative and right-skewed. It tests one variance and independence of categories.'],
+['samp','A sample of n = 100 has s = 20. The standard error of the sample mean is:',['0.2','20','4','2'],3,'SE = s/√n = 20/10 = 2. SD describes the data; SE describes how precise our estimate of the mean is.'],
+['samp','By the Central Limit Theorem, for n ≥ 30 the sample mean is approximately normal with:',['mean μ and variance σ²/n','mean μ and variance σ²','mean μ/n and variance σ²/n','mean μ and variance σ/√n'],0,'Whatever the population looks like, X̄ ~ N(μ, σ²/n) for large n.'],
+['samp','The population is normal, σ² is unknown, and the sample is small. For a CI on the mean use:',['z','t','chi-square','no CI is possible'],1,'Unknown variance means t. It has fatter tails, so the interval is wider and more conservative.'],
+['samp','A back-test uses year-end accounting data to simulate trades made in January of that year. This is:',['survivorship bias','data-snooping bias','look-ahead bias','backfill bias'],2,'Look-ahead bias: the annual report was not yet published in January, so the strategy uses information nobody had.'],
+['samp','A study of fund returns uses only funds that still exist today. Its results suffer from:',['survivorship bias','time-period bias','look-ahead bias','sampling error only'],0,'Failed funds were dropped, so past performance looks better than it really was.'],
+['samp','Splitting the bond universe by maturity and rating and drawing from each group in proportion is:',['cluster sampling','systematic sampling','stratified random sampling','convenience sampling'],2,'Strata are homogeneous groups and every stratum is sampled. Classic use: bond index funds.'],
+['samp','The bootstrap method:',['leaves out one observation at a time','draws repeated samples from the original sample with replacement','uses only the first half of the data','requires a normal population'],1,'Bootstrap resamples with replacement to build the sampling distribution. Jackknife leaves out one observation at a time.'],
+['samp','If the sample size rises from 100 to 400, the standard error of the mean:',['falls by half','falls by a quarter','doubles','is unchanged'],0,'SE = s/√n. √400/√100 = 2, so SE halves.'],
+['samp','X̄ = 10, s = 4, n = 64. A 95% confidence interval (z = 1.96) is about:',['9.02 to 10.98','9.51 to 10.49','2.16 to 17.84','8.00 to 12.00'],0,'SE = 4/8 = 0.5. 10 ± 1.96·0.5 = 10 ± 0.98.'],
+['samp','An estimator whose probability of being close to the true value rises toward 1 as n grows is:',['unbiased','efficient','consistent','sufficient'],2,'Unbiased: E(θ̂) = θ. Efficient: smallest variance among unbiased. Consistent: converges to θ as n → ∞.'],
+['reg','EARNINGS = 0.76 + 1.27·S, with S years of schooling and earnings in dollars per hour. The slope means:',['each extra year of schooling adds about 1.27 dollars per hour','a person with no schooling earns 0.76 per hour','schooling explains 1.27% of earnings','earnings rise 1.27% per year of schooling'],0,'The slope is in units of Y per unit of X. The constant is not interpreted: nobody in the data has zero schooling.'],
+['reg','In that regression R² = 0.0855 and N = 500. Which is right?',['The model is useless as R² < 0.5','Schooling explains about 8.6% of the variation in earnings','The slope is insignificant','8.55% of people earn more than predicted'],1,'R² is the share of variance explained. A low R² does not mean insignificance: t = 1.27/0.185 ≈ 6.8.'],
+['reg','Ordinary least squares chooses the coefficients that minimize:',['the sum of residuals','the sum of squared residuals','the sum of absolute deviations','the variance of X'],1,'Plain residuals cancel out (a flat line at the mean gives Σe = 0), so OLS minimizes RSS = Σe².'],
+['reg','The difference between the disturbance u and the residual e is that:',['u is observed, e is not','e is observed, u is not','they are the same','u is always zero'],1,'u is the unobservable true error. e = Y − Ŷ is computed after estimation and is our estimate of u.'],
+['reg','Adding another regressor to a model:',['can lower R²','never lowers R², but adjusted R² can fall','always raises adjusted R²','leaves R² unchanged'],1,'R² never decreases when variables are added. Adjusted R² = 1 − (1 − R²)(n − 1)/(n − k) penalizes extra variables.'],
+['reg','A coefficient is 0.45 with SE 0.15, df = 56. At 5% (critical t ≈ 2.0) it is:',['insignificant, t = 0.33','significant, t = 3.0','significant, t = 0.30','cannot tell without R²'],1,'t = b/SE = 0.45/0.15 = 3.0 > 2.0, so reject H₀: β = 0.'],
+['reg','In a simple regression the slope t-statistic is 6.82. The F-statistic is about:',['6.82','2.61','46.5','13.6'],2,'With one regressor F = t² = 6.82² ≈ 46.5 (Stata showed 46.57).'],
+['reg','In Y = a + b·ln(X) with b = 0.45, a 1% rise in X changes Y by about:',['0.45 units','45 units','0.0045 units','0.45%'],2,'Level-log: a 1% rise in X changes Y by b/100. In log-log b would be an elasticity in percent.'],
+['reg','Why is the constant in EARNINGS = 0.76 + 1.27·S not interpreted?',['It is always zero','S = 0 lies outside the data, so that would be extrapolation','Constants are never significant','It has no units'],1,'The intercept is the predicted Y at X = 0. With no observations near zero schooling it has no real meaning.'],
+['reg','The F-test for the whole regression tests the null hypothesis that:',['the constant is zero','all slope coefficients are zero','R² = 1','residuals are normal'],1,'F = [R²/(k − 1)] / [(1 − R²)/(n − k)]. Rejecting H₀ means the regressors are jointly significant.'],
+['clrm','Under heteroskedasticity the OLS estimators are:',['biased and inconsistent','unbiased and still BLUE','unbiased but not BLUE, and the usual SEs are wrong','biased but with correct SEs'],2,'Estimates stay unbiased but lose efficiency, and the usual SEs, and therefore t-tests, are wrong. Fix: robust SEs or GLS.'],
+['clrm','High R² and a significant F-test, but no individual t-statistic is significant. Most likely:',['imperfect multicollinearity','autocorrelation','non-normal residuals','an irrelevant variable'],0,'Together the variables explain a lot, but correlated regressors inflate each SE. Check the correlation matrix or VIF.'],
+['clrm','A relevant variable correlated with the included regressors is omitted. The OLS estimates are:',['unbiased but inefficient','unbiased and consistent','biased only in the intercept','biased and inconsistent'],3,'The omitted variable ends up in the error, so E(u|X) ≠ 0. That gives bias and inconsistency.'],
+['clrm','Including an irrelevant variable makes OLS estimates:',['biased','unbiased and consistent but inefficient','inconsistent','impossible to compute'],1,'Nothing is missing from the error, so no bias, but the extra variable raises variances (overfitting).'],
+['clrm','The model includes a lagged dependent variable. Which autocorrelation test should you use?',['Durbin-Watson','Durbin’s h','Jarque-Bera','White'],1,'DW is biased toward 2 when Y(t−1) is a regressor. Use Durbin’s h or Breusch-Godfrey.'],
+['clrm','With perfect multicollinearity the OLS estimator:',['is biased','is unbiased but inefficient','cannot be computed','is BLUE'],2,'One regressor is an exact linear function of others, X′X is singular and cannot be inverted. Example: the dummy trap.'],
+['clrm','A Durbin-Watson statistic close to 2 indicates:',['strong positive autocorrelation','no first-order autocorrelation','negative autocorrelation','heteroskedasticity'],1,'DW ≈ 2(1 − ρ). Near 0: positive autocorrelation. Near 4: negative. Near 2: none.'],
+['clrm','Positive autocorrelation, if ignored, usually makes:',['the estimates biased','t-statistics and R² look too high','SEs too large','the intercept zero'],1,'Estimates stay unbiased and consistent but inefficient; SEs are understated, so t-values and R² look inflated.'],
+['clrm','The Jarque-Bera test checks:',['autocorrelation','heteroskedasticity','normality of residuals','multicollinearity'],2,'JB uses skewness and kurtosis. A QQ-plot and Kolmogorov-Smirnov also check normality; outliers can be handled with dummies.'],
+['clrm','In “OLS is BLUE”, the B stands for:',['Biased','Best, i.e. minimum variance','Bayesian','Bounded'],1,'Best Linear Unbiased Estimator. Under the Gauss-Markov assumptions OLS has the smallest variance among linear unbiased estimators.'],
+['clrm','Heteroskedasticity is most typical of:',['cross-section data such as income and consumption across households','pure time series of a single price','perfectly balanced panels','dummy variables'],0,'Richer households vary more in spending. In time series volatility clustering is modelled with ARCH.'],
+['clrm','Which is NOT a remedy for imperfect multicollinearity?',['dropping one of the correlated variables','collecting more data','using a ratio of the variables','adding more correlated regressors'],3,'Remedies: drop a variable, use a ratio, get more or higher-frequency data, or simply ignore it if the key estimates are fine.'],
+['ldv','Which is NOT a problem of the linear probability model?',['Predicted probabilities can fall outside (0, 1)','Errors are heteroskedastic','Coefficients cannot be read as changes in probability','R² is a poor measure of fit'],2,'In the LPM the coefficient is the change in probability: that is its advantage. The other three are its weaknesses.'],
+['ldv','A logit coefficient is 0.40. Near P = 0.5 the marginal effect on the probability is about:',['0.40','0.10','0.25','1.60'],1,'Marginal effect = β·P(1 − P), maximal at P = 0.5 where it equals 0.25β: 0.4·0.25 = 0.10, i.e. +10 pp.'],
+['ldv','Many firms report zero AI spending; the rest report positive amounts. The right model is:',['Ordered probit','Multinomial logit','Linear probability model','Tobit'],3,'A censored dependent variable with a pile-up at zero calls for Tobit. OLS would be biased and inconsistent.'],
+['ldv','In the logit model, which quantity is linear in X?',['P','ln[P/(1 − P)]','P/(1 − P)','1 − P'],1,'L = ln(odds) = β₁ + β₂X. The probability itself follows an S-shaped logistic curve between 0 and 1.'],
+['ldv','The dependent variable is a credit rating with ranked categories. The appropriate model is:',['ordered probit or logit','multinomial logit','Tobit','LPM'],0,'Ranked categories use ordered models. Unranked categories (e.g. mode of transport) use multinomial models.'],
+['ldv','A multinomial logit with k = 4 unordered categories estimates how many equations?',['4','3','1','8'],1,'k − 1 = 3: each category is compared with a base category.'],
+['ldv','Logit and probit models are estimated by:',['OLS','maximum likelihood','method of moments only','two-stage least squares'],1,'They are non-linear in the parameters, so ML is used. Fit is judged by pseudo-R², the share of correct predictions and LR tests.'],
+['ldv','Logit and probit usually give similar results. They differ most when:',['the sample is large','the sample is very unbalanced between 0s and 1s','X is a dummy','R² is high'],1,'The curves differ mainly in the tails (logit has fatter tails), which matter when one outcome is rare.'],
+['fac','Rf = 4%, E(Rm) = 9%, β = 1.2. The CAPM expected return is:',['10.0%','10.8%','15.0%','9.0%'],0,'E(R) = Rf + β(Rm − Rf) = 4% + 1.2·5% = 10%.'],
+['fac','Fama and French (1992) added which factors to the market factor?',['Momentum and profitability','Profitability and investment','Size (SMB) and value (HML)','Inflation and output'],2,'FF3 = market + SMB (small minus big) + HML (high minus low book-to-market).'],
+['fac','Carhart (1997) added which factor to the Fama-French three-factor model?',['Momentum (UMD)','Profitability (RMW)','Investment (CMA)','Liquidity'],0,'UMD = up minus down: recent winners minus losers, based on Jegadeesh and Titman’s 1–6 month momentum.'],
+['fac','The Fama-French five-factor model (2015) adds:',['momentum and liquidity','RMW (profitability) and CMA (investment)','size and value','inflation and GDP'],1,'RMW = robust minus weak profitability; CMA = conservative minus aggressive investment.'],
+['fac','Diversification can eliminate:',['systematic risk','non-systematic (firm-specific) risk','market risk','all risk'],1,'Only systematic risk remains in a diversified portfolio, so only it earns a premium.'],
+['fac','Under the semi-strong form of market efficiency, prices reflect:',['only past prices','all public information','all information, including private','nothing'],1,'Weak: past prices. Semi-strong: all public information. Strong: all information, including insider data.'],
+['fac','Roll’s critique (1977) says the CAPM:',['is always true','cannot really be tested because the true market portfolio is unobservable','needs five factors','ignores momentum'],1,'The “entire market” portfolio of all assets cannot be observed, so tests of CAPM use only proxies.'],
+['fac','A stock has β = 1.5. Relative to the market it is:',['less volatile','more sensitive to market swings','risk-free','uncorrelated'],1,'β = Cov(Ri, Rm)/Var(Rm). β > 1 means the stock moves more than the market.']
+];
+const Q=R.map((x,i)=>{let r=i*7919+17;const ord=[0,1,2,3].map(j=>[(r=(r*48271)%2147483647),j]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);return{id:i,t:x[0],q:x[1],o:ord.map(j=>x[2][j]),a:ord.indexOf(x[3]),e:x[4]}});
+const K='ABCD', EXN=30, EXMIN=45;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S, tick=null, ask=false;
+const fresh=()=>({mode:'train',topics:[],deck:shuf(Q.map(q=>q.id)),pos:0,pick:null,seen:0,right:0,streak:0,best:0,missed:[],byT:{},missedRun:false,exam:null});
+const save=()=>{try{localStorage.setItem('qmf-cards',JSON.stringify(S))}catch(e){}};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+
+function newDeck(){const ids=Q.filter(q=>!S.topics.length||S.topics.includes(q.t)).map(q=>q.id);S.deck=shuf(ids);S.pos=0;S.pick=null;S.missedRun=false}
+function newExam(){
+  const by={};shuf(Q).forEach(q=>(by[q.t]=by[q.t]||[]).push(q.id));
+  const keys=shuf(Object.keys(by)),ids=[];
+  while(ids.length<EXN)for(const k of keys){if(ids.length<EXN&&by[k].length)ids.push(by[k].pop())}
+  S.exam={ids:shuf(ids),ans:{},flag:{},cur:0,end:Date.now()+EXMIN*60000,done:false};ask=false;
+}
+function record(id,ok){
+  const t=Q[id].t,b=S.byT[t]=S.byT[t]||[0,0];b[1]++;if(ok)b[0]++;
+  if(ok)S.missed=S.missed.filter(x=>x!==id);else if(!S.missed.includes(id))S.missed.push(id);
+}
+function chips(){
+  const c=$('chips');
+  if(S.mode==='exam'){c.innerHTML='';return}
+  c.innerHTML=`<button data-t="" aria-pressed="${!S.topics.length}">All topics</button>`+Object.keys(T).map(k=>`<button data-t="${k}" aria-pressed="${S.topics.includes(k)}">${T[k]}</button>`).join('');
+}
+function optHtml(q,cls){return q.o.map((o,i)=>`<button class="opt ${cls(i)}" data-i="${i}"><span class="k">${K[i]}</span><span>${esc(o)}</span></button>`).join('')}
+
+function trainCard(){
+  if(!S.deck.length){$('card').innerHTML=`<div class="empty"><h2>Nothing here yet</h2><p class="hint">${S.missedRun?'No missed cards left. Nice work.':'Pick at least one topic.'}</p><div class="row" style="justify-content:center"><button class="btn" id="restart">Back to all cards</button></div></div>`;return}
+  if(S.pos>=S.deck.length){$('card').innerHTML=`<div class="empty"><h2>Deck finished</h2><p class="hint">${S.right} of ${S.seen} correct so far. ${S.missed.length} cards to revisit.</p><div class="row" style="justify-content:center"><button class="btn" id="restart">Shuffle again</button>${S.missed.length?`<button class="btn acc" id="drill">Practice missed (${S.missed.length})</button>`:''}</div></div>`;return}
+  const q=Q[S.deck[S.pos]],p=S.pick,done=p!==null;
+  const cls=i=>!done?'':i===q.a?'right':i===p?'wrong':'';
+  $('card').innerHTML=`<div class="meta"><span><b>${T[q.t]}</b>${S.missedRun?', missed cards':''}</span><span>Card ${S.pos+1} of ${S.deck.length}</span></div>
+  <p class="q">${esc(q.q)}</p><div class="opts">${optHtml(q,cls)}</div>
+  ${done?`<div class="ex ${p===q.a?'ok':'no'}"><h3>${p===q.a?'Correct':'Not quite: the answer is '+K[q.a]}</h3><p>${esc(q.e)}</p></div>`:''}
+  <div class="row"><span class="hint">${done?'Enter or → for the next card':'Keys 1–4 or A–D to answer'}</span><span class="sp"></span>
+  ${done?`<button class="btn acc" id="next">Next card</button>`:`<button class="btn ghost" id="skip">Skip</button>`}</div>`;
+  if(done)S.mode==='train'&&$('next').focus({preventScroll:true});
+  $('card').querySelectorAll('.opt').forEach(b=>b.disabled=done);
+}
+function trainBelow(){
+  const rows=Object.keys(T).map(k=>{const b=S.byT[k]||[0,0];return`<div class="bar"><span>${T[k]}</span><div class="track"><div class="fill ${b[1]&&pct(b[0],b[1])<60?'lo':''}" style="width:${pct(b[0],b[1])}%"></div></div><span class="v">${b[1]?pct(b[0],b[1])+'%':'–'}</span></div>`}).join('');
+  $('below').innerHTML=`<div class="stats">
+  <div class="stat"><div class="n">${S.seen}</div><div class="l">cards answered</div></div>
+  <div class="stat"><div class="n">${pct(S.right,S.seen)}%</div><div class="l">correct</div></div>
+  <div class="stat"><div class="n">${S.streak}</div><div class="l">current streak (best ${S.best})</div></div>
+  <div class="stat"><div class="n acc">${S.missed.length}</div><div class="l">missed cards to revisit</div></div></div>
+  <h2>Accuracy by topic</h2><div class="bars">${rows}</div>
+  <div class="row"><button class="btn acc" id="drill" ${S.missed.length?'':'disabled'}>Practice missed cards</button><button class="btn ghost" id="reset">Reset progress</button></div>`;
+}
+const fmt=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return m+':'+String(s).padStart(2,'0')};
+function examCard(){
+  const E=S.exam;
+  if(!E){$('card').innerHTML=`<div class="empty"><h2>Mock exam</h2><p>${EXN} questions drawn across all nine topics, ${EXMIN} minutes, one point each.<br>No feedback until you submit, just like the real thing.</p><div class="row" style="justify-content:center"><button class="btn acc" id="start">Start the exam</button></div></div>`;return}
+  if(E.done){results();return}
+  const q=Q[E.ids[E.cur]],p=E.ans[q.id];
+  const cls=i=>i===p?'sel':'';
+  const left=E.end-Date.now(),n=Object.keys(E.ans).length;
+  $('card').innerHTML=`<div class="meta"><span><b>Question ${E.cur+1}</b> of ${EXN}, ${n} answered</span><span class="timer ${left<300000?'low':''}" id="timer">${fmt(left)}</span></div>
+  <p class="q">${esc(q.q)}</p><div class="opts">${optHtml(q,cls)}</div>
+  <div class="row"><button class="btn ghost" id="prev" ${E.cur?'':'disabled'}>Previous</button><button class="btn ghost" id="flag">${E.flag[q.id]?'Unflag':'Flag for review'}</button><span class="sp"></span>
+  ${E.cur<EXN-1?`<button class="btn" id="nextq">Next</button>`:''}<button class="btn acc" id="submit">Submit</button></div>
+  ${ask?`<div class="confirm"><p>${EXN-n?`${EXN-n} question${EXN-n>1?'s are':' is'} unanswered and will score zero. `:''}Submit the exam now?</p><button class="btn acc" id="yes">Yes, submit</button> <button class="btn ghost" id="no">Keep working</button></div>`:''}
+  <div class="grid">${E.ids.map((id,i)=>`<button data-g="${i}" class="${E.ans[id]!==undefined?'done':''} ${E.flag[id]?'flag':''} ${i===E.cur?'cur':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>`;
+}
+function examBelow(){
+  const E=S.exam;
+  if(E&&E.done){$('below').innerHTML=review();return}
+  $('below').innerHTML=`<h2>How the mock exam works</h2><div class="stats">
+  <div class="stat"><div class="n">${EXN}</div><div class="l">questions, mixed topics</div></div>
+  <div class="stat"><div class="n">${EXMIN}</div><div class="l">minutes, auto-submit at zero</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">point per question, no penalty for guessing</div></div></div>
+  <p class="hint">Flag questions to come back to them from the number grid. Wrong answers go into the trainer’s missed cards.</p>
+  ${E?'<div class="row"><button class="btn ghost" id="abandon">Abandon this attempt</button></div>':''}`;
+}
+function submit(){
+  const E=S.exam;E.done=true;ask=false;
+  E.ids.forEach(id=>record(id,E.ans[id]===Q[id].a));
+  E.score=E.ids.filter(id=>E.ans[id]===Q[id].a).length;E.used=Math.min(EXMIN*60000,Date.now()-(E.end-EXMIN*60000));
+}
+function results(){
+  const E=S.exam,by={};
+  E.ids.forEach(id=>{const t=Q[id].t,b=by[t]=by[t]||[0,0];b[1]++;if(E.ans[id]===Q[id].a)b[0]++});
+  $('card').innerHTML=`<div class="meta"><span><b>Mock exam result</b></span><span>time used ${fmt(E.used)}</span></div>
+  <div class="score"><div class="big">${E.score}<small> / ${EXN}</small></div><div><h2 style="margin:0">${pct(E.score,EXN)}%</h2><p class="hint" style="margin:6px 0 0">${EXN-E.score} to review below</p></div></div>
+  <div class="bars" style="margin-top:22px">${Object.keys(by).map(k=>`<div class="bar"><span>${T[k]}</span><div class="track"><div class="fill ${pct(by[k][0],by[k][1])<60?'lo':''}" style="width:${pct(by[k][0],by[k][1])}%"></div></div><span class="v">${by[k][0]}/${by[k][1]}</span></div>`).join('')}</div>
+  <div class="row"><button class="btn acc" id="again">New exam</button><button class="btn ghost" id="totrain">Train missed cards</button></div>`;
+}
+function review(){
+  const E=S.exam;
+  return`<h2>Review</h2><ol class="rev">${E.ids.map((id,i)=>{const q=Q[id],p=E.ans[id],ok=p===q.a;return`<li class="${ok?'':'no'}"><span class="tag">${i+1}. ${T[q.t]}</span><p class="rq">${esc(q.q)}</p>
+  <p class="ra">Your answer: <b class="${ok?'ok':'no'}">${p===undefined?'none':K[p]+') '+esc(q.o[p])}</b></p>${ok?'':`<p class="ra">Correct: <b class="ok">${K[q.a]}) ${esc(q.o[q.a])}</b></p>`}<p class="re">${esc(q.e)}</p></li>`}).join('')}</ol>`;
+}
+function draw(){
+  $('m-train').setAttribute('aria-pressed',S.mode==='train');$('m-exam').setAttribute('aria-pressed',S.mode==='exam');
+  $('sub').textContent=S.mode==='train'?'Trainer: answer a card, see why at once, and revisit the ones you miss.':`Mock exam: ${EXN} questions, ${EXMIN} minutes, scored at the end.`;
+  chips();
+  if(S.mode==='train'){trainCard();trainBelow()}else{examCard();examBelow()}
+  clearInterval(tick);
+  if(S.mode==='exam'&&S.exam&&!S.exam.done)tick=setInterval(()=>{const l=S.exam.end-Date.now(),el=$('timer');if(l<=0){submit();save();draw();return}if(el){el.textContent=fmt(l);el.classList.toggle('low',l<300000)}},1000);
+  save();
+}
+function answer(i){
+  if(S.mode==='train'){
+    if(S.pick!==null||S.pos>=S.deck.length)return;
+    const id=S.deck[S.pos],ok=i===Q[id].a;S.pick=i;S.seen++;if(ok){S.right++;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;
+    record(id,ok);
+  }else{const E=S.exam;if(!E||E.done)return;E.ans[E.ids[E.cur]]=i}
+  draw();
+}
+function next(){if(S.pick===null&&S.pos<S.deck.length)return;S.pos++;S.pick=null;draw()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.id;
+  if(b.dataset.i!==undefined)return answer(+b.dataset.i);
+  if(b.dataset.g!==undefined){S.exam.cur=+b.dataset.g;ask=false;return draw()}
+  if(b.dataset.t!==undefined){const t=b.dataset.t;if(!t)S.topics=[];else S.topics=S.topics.includes(t)?S.topics.filter(x=>x!==t):[...S.topics,t];newDeck();return draw()}
+  const A={
+    'm-train':()=>{S.mode='train'},'m-exam':()=>{S.mode='exam'},
+    next:()=>{S.pos++;S.pick=null},skip:()=>{S.pos++;S.pick=null},
+    restart:()=>{S.topics=[];newDeck()},
+    drill:()=>{S.deck=shuf(S.missed);S.pos=0;S.pick=null;S.missedRun=true},
+    reset:()=>{const m=S.mode;S=fresh();S.mode=m},
+    start:()=>newExam(),again:()=>newExam(),abandon:()=>{S.exam=null;ask=false},
+    prev:()=>{S.exam.cur--;ask=false},nextq:()=>{S.exam.cur++;ask=false},
+    flag:()=>{const q=S.exam.ids[S.exam.cur];S.exam.flag[q]=!S.exam.flag[q]},
+    submit:()=>{ask=true},no:()=>{ask=false},yes:()=>submit(),
+    totrain:()=>{S.mode='train';S.deck=shuf(S.missed);S.pos=0;S.pick=null;S.missedRun=true}
+  };
+  if(A[id]){A[id]();draw();if(['next','skip','nextq','prev','drill','start','again','totrain'].includes(id))$('card').scrollIntoView({block:'nearest'})}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase(),n='1234'.indexOf(k)>-1?'1234'.indexOf(k):'abcd'.indexOf(k);
+  if(n>-1){e.preventDefault();return answer(n)}
+  if(S.mode==='train'&&(e.key==='Enter'||e.key==='ArrowRight')&&S.pick!==null){e.preventDefault();return next()}
+  if(S.mode==='exam'&&S.exam&&!S.exam.done){
+    if(e.key==='ArrowRight'&&S.exam.cur<EXN-1){S.exam.cur++;ask=false;draw()}
+    if(e.key==='ArrowLeft'&&S.exam.cur>0){S.exam.cur--;ask=false;draw()}
+  }
+});
+function start(d){
+  let s=d&&d.deck?d:null;
+  if(!s)try{s=JSON.parse(localStorage.getItem('qmf-cards')||'null')}catch(e){}
+  S=Object.assign(fresh(),s||{});
+  S.deck=S.deck.filter(i=>Q[i]);S.missed=S.missed.filter(i=>Q[i]);
+  if(S.exam&&S.exam.ids.some(i=>!Q[i]))S.exam=null;
+  draw();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
