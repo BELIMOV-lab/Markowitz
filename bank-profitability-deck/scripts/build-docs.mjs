@@ -108,4 +108,6 @@ for (const name of ['guide_part2_samer_ru', 'slides_7-10_ru', 'econ_7-10_ru', 'e
 }
 // one-page cheat sheet, compact layout
 await pdf(mathCss + `<style>@page{margin:10mm 11mm} body{font-size:8.6pt;line-height:1.32} h1{font-size:14pt;margin:0 0 2mm} h2{font-size:10.5pt;margin:3.2mm 0 1mm;padding-bottom:.6mm} p{margin:0 0 1.6mm} table{font-size:8pt;margin:.8mm 0 1.6mm} th,td{padding:.9mm 1.4mm} th:nth-child(1){width:40%} th:nth-child(2){width:24%} .katex{font-size:1em}</style>` + withMath(readFileSync(resolve(root, 'docs/cheatsheet_7-10_ru.md'), 'utf8')), 'exports/cheatsheet_7-10_ru.pdf')
+// exam cheat sheet: two columns, compact
+await pdf(mathCss + `<style>@page{margin:8mm 9mm} body{font-size:7.5pt;line-height:1.2;column-count:2;column-gap:6mm} h1{font-size:13pt;margin:0 0 1.5mm;column-span:all} h2{font-size:9pt;margin:1.8mm 0 .7mm;padding-bottom:.5mm;break-after:avoid} p{margin:0 0 1.2mm} ul{margin:0 0 1mm;padding-left:4mm} li{margin:0 0 .2mm} table{font-size:7.6pt;margin:.6mm 0 1.2mm;break-inside:avoid} th,td{padding:.6mm 1.1mm} .katex{font-size:1em} .eq{margin:1mm 0}</style>` + withMath(readFileSync(resolve(root, 'docs/exam_cheatsheet_ru.md'), 'utf8')), 'exports/exam_cheatsheet_ru.pdf')
 await browser.close()
